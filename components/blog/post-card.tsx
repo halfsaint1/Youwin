@@ -14,8 +14,8 @@ export function PostCard({
 }) {
   const Heading = headingLevel;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand/20 hover:shadow-[0_16px_40px_rgba(45,90,5,0.10)]">
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white p-5 shadow-[0_12px_32px_-24px_rgba(16,47,36,0.18)] transition-all duration-200 hover:border-brand/25">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-muted">
         <Image
           src={post.image}
           alt={post.imageAlt}
@@ -28,8 +28,8 @@ export function PostCard({
         </Badge>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-muted-foreground">
+      <div className="flex flex-1 flex-col pt-5">
+        <p className="flex items-center gap-2 text-xs uppercase tracking-[0.1em] text-muted-foreground">
           <time dateTime={post.dateISO}>{post.date}</time>
           <span aria-hidden>·</span>
           <span className="flex items-center gap-1">
@@ -37,7 +37,7 @@ export function PostCard({
             {post.readingTime}
           </span>
         </p>
-        <Heading className="mt-3 text-balance text-xl font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-brand">
+        <Heading className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-ink transition-colors group-hover:text-brand">
           <Link
             href={`/blog-news/${post.slug}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"

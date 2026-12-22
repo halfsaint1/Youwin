@@ -5,23 +5,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-3 text-center rounded-[.625rem] text-sm font-bold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-brand text-primary-foreground shadow-sm hover:bg-brand-dark hover:shadow-md",
-        accent:
-          "bg-lime text-ink shadow-sm hover:brightness-95 hover:shadow-md",
+        default: "bg-brand text-white hover:bg-brand-dark",
+        accent: "bg-lime text-ink hover:bg-[#ccff77]",
         outline:
-          "border border-ink/15 bg-transparent text-foreground hover:border-brand hover:text-brand",
+          "border border-ink/35 bg-transparent text-foreground hover:border-brand hover:text-brand",
         ghost: "text-foreground hover:bg-secondary",
         link: "text-brand underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-11 px-6",
+        default: "min-h-12 px-5 py-2.5",
         sm: "h-9 px-4 text-xs",
-        lg: "h-13 px-8 text-base",
+        lg: "min-h-13 px-6 py-3 text-[0.97rem]",
         icon: "size-11",
       },
     },
@@ -29,7 +27,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 function Button({
@@ -44,6 +42,7 @@ function Button({
   return (
     <Comp
       data-slot="button"
+      data-variant={variant ?? "default"}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

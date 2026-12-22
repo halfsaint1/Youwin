@@ -1,26 +1,16 @@
+import { line, student } from "./fields";
+import { applicationLevels, intakes } from "./options";
 import { z } from "zod";
 
 export const applicationSchema = z.object({
-  fullName: z.string().min(2, "Please enter your full name."),
-  email: z.string().email("Please enter a valid email address."),
-  phone: z
-    .string()
-    .min(7, "Please enter a valid phone or WhatsApp number.")
-    .regex(
-      /^[+\d][\d\s()-]{6,}$/,
-      "Please enter a valid phone or WhatsApp number."
-    ),
-  countryOfResidence: z
-    .string()
-    .min(2, "Please enter your country of residence."),
-  highestQualification: z
-    .string()
-    .min(2, "Please enter your highest qualification."),
-  fieldOfStudy: z.string().min(2, "Please enter your field of study."),
-  destination: z.string().min(1, "Please choose a destination."),
-  studyLevel: z.string().min(1, "Please choose a study level."),
-  intake: z.string().min(1, "Please choose a start timeline."),
-  message: z.string().optional(),
+  ...student,
+  fullName: line("full name"),
+  highestQualification: line("highest qualification"),
+  fieldOfStudy: line("field of study"),
+  studyLevel: z.enum(applicationLevels, {
+    message: "Please choose a study level.",
+  }),
+  intake: z.enum(intakes, { message: "Please choose a start timeline." }),
 });
 
 export type ApplicationValues = z.infer<typeof applicationSchema>;

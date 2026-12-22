@@ -1,76 +1,31 @@
 "use client";
+import {
+  submitForm,
+  loadValidation,
+  validationUnavailable,
+  SuccessHeading,
+  FormNote,
+  Field,
+} from "./form-utils";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { site } from "@/lib/site";
-import { destinations } from "@/lib/content";
 import {
-  applicationSchema,
-  type ApplicationValues,
-} from "@/lib/forms/application";
+  destinationOptions,
+  applicationLevels as studyLevels,
+  intakes,
+} from "@/lib/forms/options";
+import type { ApplicationValues } from "@/lib/forms/application";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
 import { Textarea } from "@/components/ui/textarea";
 import { SelectNative } from "@/components/ui/select-native";
-
-const destinationOptions = [
-  ...destinations.map((d) => d.name),
-  "Other / Not sure yet",
-];
-
-const studyLevels = [
-  "Undergraduate (Bachelor’s)",
-  "Postgraduate (Master’s)",
-  "Doctorate (PhD)",
-  "Diploma / Foundation",
-  "Other",
-];
-
-const intakes = [
-  "As soon as possible",
-  "Within 6 months",
-  "Within 12 months",
-  "Just exploring",
-];
-
-function Field({
-  label,
-  htmlFor,
-  optional = false,
-  error,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  optional?: boolean;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="grid gap-2">
-      <div className="flex items-baseline justify-between gap-3">
-        <Label htmlFor={htmlFor} className="text-sm font-medium text-ink">
-          {label}
-        </Label>
-        {optional && (
-          <span className="shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground/70">
-            Optional
-          </span>
-        )}
-      </div>
-      {children}
-      {error && (
-        <p id={`${htmlFor}-error`} className="text-xs font-medium text-destructive">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function ApplicationForm() {
   const [sent, setSent] = useState(false);
@@ -80,22 +35,25 @@ export function ApplicationForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ApplicationValues>({
-    resolver: zodResolver(applicationSchema),
+    resolver: async (...args) => {
+      const rules = await loadValidation();
+      if (!rules) return validationUnavailable(setSubmitError);
+      return rules.application(...args);
+    },
     defaultValues: { destination: "", studyLevel: "", intake: "" },
   });
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center rounded-[2rem] border bg-white px-8 py-14 text-center shadow-soft sm:px-12">
+      <div className="flex flex-col items-center rounded-xl border border-ink/12 bg-white px-8 py-14 text-center sm:px-12">
         <span className="flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand">
           <CheckCircle2 className="size-7" aria-hidden />
         </span>
-        <h2 className="mt-5 text-xl font-semibold text-ink">
-          Application submitted
-        </h2>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Your details have been sent to our admissions team at {site.formsEmail}.
-          We will review your application and follow up with next steps.
+        <SuccessHeading>Application submitted</SuccessHeading>
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+          Your details have been sent to our admissions team at{" "}
+          {site.formsEmail}. We will review your application and follow up with
+          next steps.
         </p>
       </div>
     );
@@ -104,56 +62,52 @@ export function ApplicationForm() {
   const onSubmit = async (data: ApplicationValues) => {
     setSubmitError(null);
 
-    try {
-      const response = await fetch("/api/application", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as {
-          error?: string;
-        } | null;
-        throw new Error(
-          payload?.error ??
-            "We could not send your application right now. Please try again."
-        );
-      }
-
-      setSent(true);
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "We could not send your application right now. Please try again."
-      );
+    const error = await submitForm("application", data);
+    if (error) {
+      setSubmitError(error);
+      return;
     }
+    setSent(true);
   };
 
   return (
     <form
+      onFocusCapture={() => void loadValidation()}
       noValidate
+      aria-busy={isSubmitting}
       onSubmit={handleSubmit(onSubmit)}
-      className="overflow-hidden rounded-[2rem] border bg-white shadow-soft"
+      className="overflow-hidden rounded-xl border border-ink/12 bg-white"
     >
-      <div className="h-1 bg-gradient-to-r from-brand via-lime to-brand" />
+      <input hidden tabIndex={-1} autoComplete="off" {...register("website")} />
 
-      <div className="space-y-8 p-8 sm:p-10">
-        <div className="border-b border-border/80 pb-8">
-          <p className="font-mono text-sm font-bold uppercase tracking-[0.18em] text-brand">
-            Application form
-          </p>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Tell us about yourself and your study goals. Our team will review
-            your details and guide you toward the right university, course, and
-            visa pathway.
-          </p>
-        </div>
+      <div className="border-b border-ink/10 bg-cream px-5 py-6 sm:px-10 sm:py-7">
+        <p className="eyebrow">Student Application</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Tell us about yourself and your study goals. Our team will review your
+          details and guide you toward the right university, course, and visa
+          pathway.
+        </p>
+      </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Field label="Full name" htmlFor="app-name" error={errors.fullName?.message}>
+      <div className="space-y-8 p-5 sm:p-10">
+        <FormNote />
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="sm:col-span-2 border-b border-ink/10 pb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand tabular-nums">
+              01 · Applicant
+            </p>
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+              Personal details
+            </h2>
+          </div>
+          <Field
+            label="Full name"
+            htmlFor="app-name"
+            error={errors.fullName?.message}
+          >
             <Input
+              required
               id="app-name"
               autoComplete="name"
               placeholder="Your full name"
@@ -162,8 +116,13 @@ export function ApplicationForm() {
               {...register("fullName")}
             />
           </Field>
-          <Field label="Email" htmlFor="app-email" error={errors.email?.message}>
+          <Field
+            label="Email"
+            htmlFor="app-email"
+            error={errors.email?.message}
+          >
             <Input
+              required
               id="app-email"
               type="email"
               autoComplete="email"
@@ -179,6 +138,7 @@ export function ApplicationForm() {
             error={errors.phone?.message}
           >
             <Input
+              required
               id="app-phone"
               type="tel"
               autoComplete="tel"
@@ -194,6 +154,7 @@ export function ApplicationForm() {
             error={errors.countryOfResidence?.message}
           >
             <Input
+              required
               id="app-country"
               autoComplete="country-name"
               placeholder="e.g. Nigeria"
@@ -204,17 +165,28 @@ export function ApplicationForm() {
               {...register("countryOfResidence")}
             />
           </Field>
+          <div className="sm:col-span-2 mt-4 border-b border-ink/10 pb-3 pt-4">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand tabular-nums">
+              02 · Academics
+            </p>
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+              Study plans
+            </h2>
+          </div>
           <Field
             label="Highest qualification"
             htmlFor="app-qualification"
             error={errors.highestQualification?.message}
           >
             <Input
+              required
               id="app-qualification"
               placeholder="e.g. B.Sc. Accounting"
               aria-invalid={!!errors.highestQualification}
               aria-describedby={
-                errors.highestQualification ? "app-qualification-error" : undefined
+                errors.highestQualification
+                  ? "app-qualification-error"
+                  : undefined
               }
               {...register("highestQualification")}
             />
@@ -225,10 +197,13 @@ export function ApplicationForm() {
             error={errors.fieldOfStudy?.message}
           >
             <Input
+              required
               id="app-field"
               placeholder="e.g. Business, Nursing, Computer Science"
               aria-invalid={!!errors.fieldOfStudy}
-              aria-describedby={errors.fieldOfStudy ? "app-field-error" : undefined}
+              aria-describedby={
+                errors.fieldOfStudy ? "app-field-error" : undefined
+              }
               {...register("fieldOfStudy")}
             />
           </Field>
@@ -238,6 +213,7 @@ export function ApplicationForm() {
             error={errors.destination?.message}
           >
             <SelectNative
+              required
               id="app-destination"
               aria-invalid={!!errors.destination}
               aria-describedby={
@@ -261,9 +237,12 @@ export function ApplicationForm() {
             error={errors.studyLevel?.message}
           >
             <SelectNative
+              required
               id="app-level"
               aria-invalid={!!errors.studyLevel}
-              aria-describedby={errors.studyLevel ? "app-level-error" : undefined}
+              aria-describedby={
+                errors.studyLevel ? "app-level-error" : undefined
+              }
               {...register("studyLevel")}
             >
               <option value="" disabled>
@@ -282,6 +261,7 @@ export function ApplicationForm() {
             error={errors.intake?.message}
           >
             <SelectNative
+              required
               id="app-intake"
               aria-invalid={!!errors.intake}
               aria-describedby={errors.intake ? "app-intake-error" : undefined}
@@ -297,7 +277,7 @@ export function ApplicationForm() {
               ))}
             </SelectNative>
           </Field>
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="sm:col-span-2 ">
             <Field
               label="Anything else we should know?"
               htmlFor="app-message"
@@ -305,6 +285,11 @@ export function ApplicationForm() {
               error={errors.message?.message}
             >
               <Textarea
+                maxLength={3000}
+                aria-invalid={!!errors.message}
+                aria-describedby={
+                  errors.message ? "app-message-error" : undefined
+                }
                 id="app-message"
                 className="min-h-24"
                 placeholder="Scholarships, questions, or special circumstances…"
@@ -315,17 +300,26 @@ export function ApplicationForm() {
         </div>
 
         {submitError && (
-          <p className="text-sm font-medium text-destructive" role="alert">
+          <p
+            className="rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive"
+            role="alert"
+          >
             {submitError}
           </p>
         )}
 
-        <div className="flex flex-col gap-4 border-t border-border/80 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-ink/8 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
             Free review. No hidden costs. We respond with honest next steps.
           </p>
-          <Button type="submit" size="lg" disabled={isSubmitting} className="shrink-0">
-            Submit Application <ArrowRight className="size-4" aria-hidden />
+          <Button
+            type="submit"
+            size="lg"
+            disabled={isSubmitting}
+            className="w-full shrink-0 px-7 sm:w-auto"
+          >
+            {isSubmitting ? "Sending…" : "Submit Application"}{" "}
+            <ArrowRight className="size-4" aria-hidden />
           </Button>
         </div>
       </div>

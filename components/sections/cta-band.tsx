@@ -1,68 +1,40 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-import { cn } from "@/lib/utils";
-import { Reveal } from "@/components/motion";
-import { Button } from "@/components/ui/button";
-
-/** Full-width conversion band — soft, light, and calm. */
+import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { Button } from "../ui/button";
 export function CtaBand({
-  spacious = false,
+  title = "Start your journey today",
+  description = "Expert guidance and clear steps, tailored to you.",
 }: {
-  spacious?: boolean;
+  title?: string;
+  description?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand-soft">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-28 -top-32 size-[26rem] rounded-full bg-lime/40 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-40 -left-24 size-[24rem] rounded-full bg-white/70 blur-[100px]"
-      />
-      <div
-        className={cn(
-          "container-site relative text-center",
-          spacious ? "py-10 sm:py-12" : "py-8 sm:py-10"
-        )}
-      >
-        <Reveal>
-          <p className="eyebrow">Are You Ready?</p>
-          <h2
-            className={cn(
-              "mx-auto whitespace-nowrap text-[clamp(1.5rem,4vw,2.5rem)] font-semibold leading-tight tracking-tight text-ink",
-              spacious ? "mt-3" : "mt-2"
-            )}
-          >
-            Start your journey today
-          </h2>
-          <p
-            className={cn(
-              "mx-auto whitespace-nowrap text-sm leading-snug text-muted-foreground sm:text-base",
-              spacious ? "mt-3" : "mt-2"
-            )}
-          >
-            We offer expert support, straightforward steps, and tailored solutions to guide you.
+    <section className="border-t border-ink/10 bg-cream text-ink">
+      <div className="container-site flex flex-wrap items-center justify-between gap-8 py-16">
+        <div className="max-w-xl">
+          <h2 className="text-heading text-ink">{title}</h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+            {description}
           </p>
-          <div
-            className={cn(
-              "flex flex-wrap justify-center gap-3",
-              spacious ? "mt-6" : "mt-5"
-            )}
+        </div>
+        <div className="flex flex-wrap gap-3 max-sm:w-full max-sm:[&>a]:w-full">
+          <Button asChild size="lg">
+            <Link prefetch={false} href="/apply">
+              Apply Now <ArrowUpRight aria-hidden />
+            </Link>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="border-ink/25 bg-white text-ink hover:border-brand hover:text-brand"
           >
-            <Button asChild>
-              <Link href="/apply">
-                Apply Now <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="bg-white/80">
-              <Link href="/book-consultation">
-                Book Consultation <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-          </div>
-        </Reveal>
+            <Link prefetch={false} href="/book-consultation">
+              <CalendarDays aria-hidden />
+              Book a Free Consultation
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

@@ -1,17 +1,19 @@
+import { pageMetadata } from "@/lib/metadata";
+const description =
+  "Let's build your future together. Get expert guidance, clear steps, and personalized support every step of the way. Call, email, or visit YouWin in Lagos.";
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import { site } from "@/lib/site";
 import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/motion";
 import { ContactForm } from "@/components/contact-form";
 import { Faq } from "@/components/sections/faq";
 import { WhatsAppIcon } from "@/components/social-icons";
 
 export const metadata: Metadata = {
+  ...pageMetadata("Contact Us", description, "/contact"),
   title: "Contact Us",
-  description:
-    "Let's build your future together. Get expert guidance, clear steps, and personalized support every step of the way. Call, email, or visit YouWin in Lagos.",
+  description,
   alternates: { canonical: "/contact" },
 };
 
@@ -62,7 +64,7 @@ const channels = [
     hrefs: [
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.full)}`,
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        `${site.addressUK.street}, ${site.addressUK.locality}, ${site.addressUK.country}`
+        `${site.addressUK.street}, ${site.addressUK.locality}, ${site.addressUK.country}`,
       )}`,
     ],
   },
@@ -81,47 +83,50 @@ export default function ContactPage() {
         description="Get expert guidance, clear steps, and personalized support every step of the way."
       />
 
-      <section className="container-site grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.85fr_1.15fr]">
-        <Reveal>
+      <section className="container-site grid items-start gap-12 section-pad lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
           <p className="eyebrow">Get In Touch</p>
-          <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-ink">
-            Speak with our team
-          </h2>
+          <h2 className="mt-3 text-heading">Speak with our team</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Get in touch with our team for assistance — we’ll respond as
-            quickly as we can.
+            Get in touch with our team for assistance — we’ll respond as quickly
+            as we can.
           </p>
 
-          <ul className="mt-9 space-y-6">
+          <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
             {channels.map((channel) => (
-              <li key={channel.title} className="flex gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                  <channel.icon className="size-5" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="font-semibold text-ink">{channel.title}</h3>
-                  {channel.lines.map((line, i) => (
-                    <a
-                      key={line}
-                      href={channel.hrefs[i]}
-                      className="block text-sm text-muted-foreground transition-colors hover:text-brand"
-                      {...(("external" in channel && channel.external) ||
-                      channel.hrefs[i].startsWith("http")
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {line}
-                    </a>
-                  ))}
+              <li key={channel.title} className="flex gap-4 py-4">
+                <channel.icon
+                  className="mt-1 size-4 shrink-0 text-brand"
+                  aria-hidden
+                />
+                <div className="min-w-0">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-ink">
+                    {channel.title}
+                  </h3>
+                  <div className="mt-1 space-y-0.5">
+                    {channel.lines.map((line, i) => (
+                      <a
+                        key={line}
+                        href={channel.hrefs[i]}
+                        className="block break-words py-1 text-sm text-muted-foreground transition-colors hover:text-brand"
+                        {...(("external" in channel && channel.external) ||
+                        channel.hrefs[i].startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {line}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1}>
+        <div>
           <ContactForm />
-        </Reveal>
+        </div>
       </section>
 
       <Faq />

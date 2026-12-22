@@ -1,71 +1,58 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
-import { destinations } from "@/lib/content";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
-
-/**
- * Destinations index — calm hairline rows on a soft surface,
- * with the flag and country name as the focal point of each row.
- */
-export function Destinations() {
+import Image from "next/image";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { destinationGuides } from "@/lib/destination-guides";
+export function Destinations({ full = false }: { full?: boolean }) {
   return (
-    <section className="border-y bg-cream">
-      <div className="container-site py-20 sm:py-28">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Countries</p>
-            <h2 className="text-heading mt-3 text-balance text-ink">
-              Popular Destinations
-            </h2>
+    <section className="bg-cream">
+      <div className="container-site section-pad">
+        {!full && (
+          <div className="flex flex-wrap items-end justify-between mb-9 gap-3">
+            <div>
+              <h2 className="text-heading">Popular Destinations</h2>
+              <p className="mt-4 max-w-xl text-muted-foreground">
+                Explore our top study destinations and open doors to new
+                opportunities for your future.
+              </p>
+            </div>
+            <Link className="inline-action" href="/destinations">
+              All destinations <ArrowRight size={18} />
+            </Link>
           </div>
-          <p className="max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Explore our top study destinations and open doors to new
-            opportunities for your future.
-          </p>
-        </Reveal>
-
-        <Stagger className="mt-14" gap={0.06}>
-          <ul>
-            {destinations.map((destination, index) => (
-              <li
-                key={destination.name}
-                className="border-t border-ink/10 last:border-b"
-              >
-                <StaggerItem>
-                  <Link
-                    href={`/destinations/${destination.slug}`}
-                    className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 rounded-2xl py-6 transition-colors duration-300 hover:bg-white focus-visible:bg-white focus-visible:outline-none sm:grid-cols-[6rem_auto_1fr_auto] sm:gap-x-8 sm:py-8"
-                  >
-                    <span
-                      aria-hidden
-                      className="pl-2 font-mono text-xs tracking-[0.2em] text-muted-foreground/60 transition-colors duration-300 group-hover:text-brand"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <Image
-                      src={destination.flag}
-                      alt=""
-                      width={54}
-                      height={36}
-                      className="hidden h-8 w-auto rounded-md shadow-sm sm:block"
-                    />
-                    <span className="text-[clamp(1.5rem,3.4vw,3.25rem)] font-semibold leading-none tracking-tight text-ink transition-transform duration-300 group-hover:translate-x-2">
-                      {destination.name}
-                    </span>
-                    <span className="mr-2 flex size-11 items-center justify-center justify-self-end rounded-full border border-ink/10 bg-white text-muted-foreground transition-all duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white sm:size-13">
-                      <ArrowUpRight className="size-5" aria-hidden />
-                      <span className="sr-only">
-                        Start your {destination.name} journey
-                      </span>
-                    </span>
-                  </Link>
-                </StaggerItem>
-              </li>
-            ))}
-          </ul>
-        </Stagger>
+        )}
+        <div className="grid gap-4 md:grid-cols-6">
+          {destinationGuides.map((d, i) => (
+            <Link
+              className={
+                "group relative isolate overflow-hidden rounded-lg text-white flex flex-col justify-end p-5 lg:p-8 min-h-56 " +
+                (i < 2
+                  ? "md:col-span-3 lg:min-h-80"
+                  : "md:col-span-2 md:min-h-72")
+              }
+              key={d.slug}
+              href={"/destinations/" + d.slug}
+            >
+              <Image
+                src={d.image}
+                alt={d.imageAlt}
+                fill
+                sizes="(max-width:767px) 100vw, 50vw"
+                priority={full && i === 0}
+                className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]"
+              />
+              <span className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/45 to-black/5" />
+              <span className="flex justify-between items-center gap-3 text-2xl lg:text-3xl font-bold tracking-tight">
+                {d.name}
+                <ArrowUpRight className="shrink-0" aria-hidden />
+              </span>
+              {full && (
+                <span className="mt-3 text-sm leading-relaxed">
+                  {d.summary}
+                </span>
+              )}
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

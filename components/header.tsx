@@ -1,279 +1,241 @@
 "use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Wordmark } from "./wordmark";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Mail, Menu, Phone } from "lucide-react";
-
-import { cn } from "@/lib/utils";
-import { nav, site, studyAbroadNav } from "@/lib/site";
-import { Button } from "@/components/ui/button";
+import { useState, useRef, useEffect } from "react";
+import { ArrowUpRight, ChevronDown, Menu, Phone } from "lucide-react";
+import { nav, studyAbroadNav, site } from "@/lib/site";
+import { WhatsAppIcon } from "./social-icons";
+import { Button } from "./ui/button";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetTitle,
+  SheetDescription,
   SheetTrigger,
-} from "@/components/ui/sheet";
+} from "./ui/sheet";
 
-export function Header() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+function DestinationsMenu({ mobile = false }: { mobile?: boolean }) {
+  const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [studyMenuOpen, setStudyMenuOpen] = useState(false);
-  const [mobileStudyMenuOpen, setMobileStudyMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-    setStudyMenuOpen(false);
-    setMobileStudyMenuOpen(false);
-  }, [pathname]);
-
+  const trigger = useRef<HTMLButtonElement>(null);
+  const id = mobile ? "mobile-countries" : "countries";
   return (
-    <header className="sticky top-0 z-40">
-      {/* Main navigation */}
-      <div
-        className={cn(
-          "border-b border-transparent bg-white/95 backdrop-blur transition-all duration-300",
-          scrolled && "border-border shadow-[0_1px_12px_rgba(27,29,35,0.06)]"
-        )}
+    <div
+      className="relative"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          e.stopPropagation();
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <button
+        type="button"
+        className={
+          mobile
+            ? "nav-link flex w-full items-center justify-between py-3.5 text-[1.12rem] font-semibold text-ink"
+            : "nav-link flex items-center gap-1.5 whitespace-nowrap"
+        }
+        ref={trigger}
+        aria-controls={id}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        aria-current={path.startsWith("/destinations") ? "true" : undefined}
       >
-        <div className="container-site flex h-18 items-center justify-between gap-6">
-          <Link href="/" className="shrink-0" aria-label="YouWin — Home">
-            <Image
-              src="/images/youwin-logo.png"
-              alt="YouWin Educational Consulting"
-              width={182}
-              height={48}
-              priority
-              className="h-12 w-auto"
+        Study Abroad{" "}
+        <ChevronDown
+          size={15}
+          className={`transition-transform duration-200 ${open ? "rotate-180 text-brand" : "text-muted-foreground"}`}
+          aria-hidden
+        />
+      </button>
+      <div
+        id={id}
+        hidden={!open}
+        className={
+          mobile
+            ? "mb-2 space-y-1 rounded-xl bg-cream/80 p-2"
+            : "bg-white/98 backdrop-blur-md lg:absolute lg:top-[calc(100%+0.5rem)] lg:-left-4 lg:w-72 lg:rounded-2xl lg:border lg:border-ink/10 lg:p-2 lg:shadow-[0_22px_50px_-14px_rgba(16,47,36,0.2)]"
+        }
+      >
+        {!mobile && (
+          <p className="px-3 pt-2 pb-1.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            Study Destinations
+          </p>
+        )}
+        {studyAbroadNav.map((d) => (
+          <Link
+            className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[0.92rem] font-medium text-ink transition-colors hover:bg-cream hover:text-brand aria-current:bg-brand-soft aria-current:font-semibold aria-current:text-brand"
+            key={d.href}
+            aria-current={path === d.href ? "page" : undefined}
+            href={d.href}
+            onClick={() => setOpen(false)}
+          >
+            <span className="flex items-center gap-3">
+              <Image
+                src={d.flag}
+                width={24}
+                height={16}
+                alt=""
+                className="h-4 w-6 rounded-[3px] object-cover ring-1 ring-ink/10"
+              />
+              {d.label}
+            </span>
+            <ArrowUpRight
+              size={15}
+              className="text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+              aria-hidden
             />
           </Link>
+        ))}
+        <div className="mt-1.5 border-t border-ink/8 pt-1.5">
+          <Link
+            className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft/70"
+            href="/destinations"
+            onClick={() => setOpen(false)}
+          >
+            All destinations <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              <li
-                className="relative"
-                onMouseEnter={() => setStudyMenuOpen(true)}
-                onMouseLeave={() => setStudyMenuOpen(false)}
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) {
-                    setStudyMenuOpen(false);
-                  }
+export function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const wide = matchMedia("(min-width:1024px)");
+    const close = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
+
+  const links = nav.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={
+        path === href
+          ? "page"
+          : path.startsWith(href + "/")
+            ? "true"
+            : undefined
+      }
+      className="nav-link whitespace-nowrap"
+    >
+      {label}
+    </Link>
+  ));
+
+  const bookDesktop = (
+    <Button asChild className="whitespace-nowrap lg:px-4 xl:px-5">
+      <Link prefetch={false} href="/book-consultation">
+        Book Free Consultation <ArrowUpRight aria-hidden />
+      </Link>
+    </Button>
+  );
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-ink/8 bg-white/92 backdrop-blur-md supports-[backdrop-filter]:bg-white/85">
+      <div className="container-site flex h-[74px] items-center justify-between gap-4 lg:h-[86px]">
+        <Link href="/" className="shrink-0">
+          <Wordmark />
+        </Link>
+
+        <nav
+          className="hidden lg:flex items-center lg:gap-4 xl:gap-7 2xl:gap-8 lg:text-[0.94rem] xl:text-[1.04rem] font-semibold tracking-[-0.015em] text-ink"
+          aria-label="Main"
+        >
+          <DestinationsMenu key={path} />
+          {links}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:block">{bookDesktop}</div>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="grid size-11 place-items-center rounded-full border border-ink/12 bg-cream/70 text-ink transition-colors hover:border-brand/30 hover:bg-brand-soft/60 hover:text-brand lg:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="size-5" aria-hidden />
+              </button>
+            </SheetTrigger>
+            <SheetContent className="overflow-y-auto px-6 py-7">
+              <SheetTitle>
+                <Wordmark />
+              </SheetTitle>
+              <SheetDescription className="sr-only">
+                Site navigation
+              </SheetDescription>
+              <div
+                className="flex flex-1 flex-col justify-between"
+                onClick={(e) => {
+                  if ((e.target as Element).closest("a")) setOpen(false);
                 }}
               >
-                <button
-                  type="button"
-                  className={cn(
-                    "flex items-center gap-1.5 rounded-full px-4 py-2 text-base font-medium transition-colors hover:bg-secondary hover:text-brand",
-                    pathname.startsWith("/destinations") && "text-brand"
-                  )}
-                  aria-expanded={studyMenuOpen}
-                  aria-controls="study-abroad-menu"
-                  onClick={() => setStudyMenuOpen(true)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") {
-                      setStudyMenuOpen(false);
-                      event.currentTarget.focus();
-                    }
-                  }}
+                <nav
+                  className="mt-7 grid divide-y divide-ink/8 border-y border-ink/8 text-[1.12rem] font-semibold text-ink"
+                  aria-label="Mobile"
                 >
-                  Study Abroad
-                  <ChevronDown
-                    className={cn(
-                      "size-4 transition-transform duration-200",
-                      studyMenuOpen && "rotate-180"
-                    )}
-                    aria-hidden
-                  />
-                </button>
+                  <DestinationsMenu mobile />
+                  {links}
+                </nav>
 
-                <div
-                  id="study-abroad-menu"
-                  className={cn(
-                    "absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 transition duration-200",
-                    studyMenuOpen
-                      ? "visible translate-y-0 opacity-100"
-                      : "invisible -translate-y-2 opacity-0"
-                  )}
-                >
-                  <div className="rounded-2xl border bg-white p-2 shadow-[0_24px_64px_-24px_rgba(27,29,35,0.28)]">
-                    <div className="px-3 pb-2 pt-2">
-                      <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-brand">
-                        Study destinations
-                      </p>
-                    </div>
-                    {studyAbroadNav.map((destination) => (
-                      <Link
-                        key={destination.href}
-                        href={destination.href}
-                        className={cn(
-                          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft hover:text-brand",
-                          pathname === destination.href &&
-                            "bg-brand-soft text-brand"
-                        )}
-                      >
-                        <Image
-                          src={destination.flag}
-                          alt=""
-                          width={28}
-                          height={18}
-                          className="h-[1.125rem] w-7 rounded-sm object-cover shadow-sm"
-                        />
-                        {destination.label}
+                <div className="mt-7 space-y-4">
+                  <div className="grid gap-2.5">
+                    <Button asChild size="lg">
+                      <Link prefetch={false} href="/book-consultation">
+                        Book Free Consultation{" "}
+                        <ArrowUpRight className="size-4" aria-hidden />
                       </Link>
-                    ))}
+                    </Button>
+                    <Button variant="outline" size="lg" asChild>
+                      <Link prefetch={false} href="/apply">
+                        Apply Now
+                      </Link>
+                    </Button>
                   </div>
-                </div>
-              </li>
 
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "rounded-full px-4 py-2 text-base font-medium transition-colors hover:bg-secondary hover:text-brand",
-                      pathname === item.href && "text-brand"
-                    )}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/book-consultation">Book Free Consultation</Link>
-            </Button>
-
-            {/* Mobile menu */}
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <button
-                  className="rounded-full p-2.5 transition-colors hover:bg-secondary lg:hidden"
-                  aria-label="Open menu"
-                >
-                  <Menu className="size-5" />
-                </button>
-              </SheetTrigger>
-              <SheetContent className="p-6">
-                <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-                <SheetDescription className="sr-only">
-                  Links to all pages of the YouWin website
-                </SheetDescription>
-                <Image
-                  src="/images/youwin-logo.png"
-                  alt="YouWin Educational Consulting"
-                  width={152}
-                  height={40}
-                  className="h-10 w-auto self-start"
-                />
-                <nav aria-label="Mobile" className="mt-8">
-                  <ul className="flex flex-col gap-1">
-                    <li>
-                      <button
-                        type="button"
-                        className={cn(
-                          "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-medium transition-colors hover:bg-secondary",
-                          pathname.startsWith("/destinations") &&
-                            "bg-brand-soft text-brand"
-                        )}
-                        aria-expanded={mobileStudyMenuOpen}
-                        aria-controls="mobile-study-abroad-menu"
-                        onClick={() =>
-                          setMobileStudyMenuOpen((current) => !current)
-                        }
+                  <div className="rounded-2xl border border-ink/8 bg-cream p-4">
+                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                      Speak with an adviser
+                    </p>
+                    <div className="mt-2.5 grid gap-1.5 text-sm font-semibold">
+                      <a
+                        className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-brand transition-colors hover:bg-brand-soft/60"
+                        href={site.whatsappHref}
                       >
-                        Study Abroad
-                        <ChevronDown
-                          className={cn(
-                            "size-4 transition-transform duration-200",
-                            mobileStudyMenuOpen && "rotate-180"
-                          )}
+                        <WhatsAppIcon className="size-4 shrink-0" aria-hidden />
+                        WhatsApp {site.whatsapp}
+                      </a>
+                      <a
+                        className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-ink transition-colors hover:bg-white"
+                        href={"tel:" + site.phones[0].replaceAll(" ", "")}
+                      >
+                        <Phone
+                          className="size-4 shrink-0 text-brand"
                           aria-hidden
                         />
-                      </button>
-                      <div
-                        id="mobile-study-abroad-menu"
-                        className={cn(
-                          "grid transition-[grid-template-rows] duration-300",
-                          mobileStudyMenuOpen
-                            ? "grid-rows-[1fr]"
-                            : "grid-rows-[0fr]"
-                        )}
-                      >
-                        <ul className="min-h-0 overflow-hidden pl-3">
-                          {studyAbroadNav.map((destination) => (
-                            <li key={destination.href}>
-                              <Link
-                                href={destination.href}
-                                className={cn(
-                                  "flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors hover:bg-secondary",
-                                  pathname === destination.href &&
-                                    "text-brand"
-                                )}
-                              >
-                                <Image
-                                  src={destination.flag}
-                                  alt=""
-                                  width={24}
-                                  height={16}
-                                  className="h-4 w-6 rounded-sm object-cover shadow-sm"
-                                />
-                                {destination.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </li>
-
-                    {nav.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className={cn(
-                            "block rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-secondary",
-                            pathname === item.href && "bg-brand-soft text-brand"
-                          )}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-                <Button asChild size="lg" className="mt-8">
-                  <Link href="/book-consultation">Book Free Consultation</Link>
-                </Button>
-                <div className="mt-auto space-y-2 pt-8 text-sm text-muted-foreground">
-                  <a
-                    href={`tel:${site.phones[0].replace(/\s/g, "")}`}
-                    className="flex items-center gap-2 hover:text-brand"
-                  >
-                    <Phone className="size-4 text-brand" /> {site.phones[0]}
-                  </a>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="flex items-center gap-2 hover:text-brand"
-                  >
-                    <Mail className="size-4 text-brand" /> {site.email}
-                  </a>
+                        {site.phones[0]}
+                      </a>
+                    </div>
+                  </div>
                 </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

@@ -1,3 +1,4 @@
+const primaryPhone = "+234 816 797 2108";
 export const site = {
   name: "YouWin Educational Consulting",
   shortName: "YouWin",
@@ -6,11 +7,11 @@ export const site = {
   description:
     "YouWin Educational Consulting is an education consultancy with offices in the UK and Nigeria, helping Nigerian students secure admissions, visas, and scholarships at top universities in the UK, Ireland, the USA, Canada, and Australia.",
   address: {
-    street: "70 Broad Street",
+    street: "4, Broad Street",
     locality: "Lagos Island",
     region: "Lagos",
     country: "Nigeria",
-    full: "70 Broad Street, Lagos Island, Lagos, Nigeria",
+    full: "4, Broad Street, Lagos Island, Lagos, Nigeria.",
   },
   addressUK: {
     street: "6 Parkland Rise",
@@ -18,13 +19,15 @@ export const site = {
     country: "United Kingdom",
     full: "6 Parkland Rise, Minehead, UK",
   },
-  phones: ["+234 8167972108", "+234 806 701 6166"],
-  whatsapp: "+234 8167972108",
-  whatsappHref: "https://wa.me/2348167972108",
+  phones: [primaryPhone, "+44 7345 022194"],
+  whatsapp: primaryPhone,
+  whatsappHref: "https://wa.me/" + primaryPhone.replace(/\D/g, ""),
   email: "hello@youwinconsult.com",
   formsEmail: "form@youwinconsult.com",
   social: {
     facebook: "https://www.facebook.com/youwinconsult/",
+    x: "https://x.com",
+    instagram: "https://www.instagram.com",
   },
   offices: ["UK", "Nigeria"],
 } as const;

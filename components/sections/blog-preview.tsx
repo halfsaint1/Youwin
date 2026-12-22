@@ -3,37 +3,36 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { homepagePosts } from "@/lib/posts";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 
 export function BlogPreview() {
   return (
     <section className="bg-white">
       <div className="container-site py-20 sm:py-28">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6 border-b pb-8">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b pb-8">
           <div>
             <p className="eyebrow">Blog &amp; News</p>
-            <h2 className="text-heading mt-3 max-w-xl text-balance text-ink">
-              Stories, Guides &amp; Immigration Know-How
+            <h2 className="text-heading mt-3 text-ink">
+              Guides &amp; Visa Advice
             </h2>
           </div>
           <p className="max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
             Expand your opportunities and build a future abroad with top
             immigration-friendly countries.
           </p>
-        </Reveal>
+        </div>
 
-        <Stagger gap={0.06}>
+        <div>
           <ul>
             {homepagePosts.map((post) => (
               <li key={post.slug} className="border-b">
-                <StaggerItem>
+                <div>
                   <Link
                     href={`/blog-news/${post.slug}`}
                     className="group grid items-center gap-6 py-7 transition-colors duration-300 hover:bg-brand-soft/40 focus-visible:bg-brand-soft/40 focus-visible:outline-none sm:grid-cols-[15rem_1fr_auto] sm:gap-8 lg:grid-cols-[18rem_1fr_auto]"
                   >
                     {/* Featured image */}
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
                       <Image
                         src={post.image}
                         alt={post.imageAlt}
@@ -45,10 +44,10 @@ export function BlogPreview() {
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                        <span className="rounded-full bg-brand-soft px-3 py-1 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-brand">
+                        <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium uppercase tracking-[0.1em] text-brand">
                           {post.category}
                         </span>
-                        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-muted-foreground/70">
+                        <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground">
                           {post.date} · {post.readingTime}
                         </p>
                       </div>
@@ -65,19 +64,19 @@ export function BlogPreview() {
                       <span className="sr-only">Read {post.title}</span>
                     </span>
                   </Link>
-                </StaggerItem>
+                </div>
               </li>
             ))}
           </ul>
-        </Stagger>
+        </div>
 
-        <Reveal className="mt-12 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <Button asChild variant="outline" size="lg">
             <Link href="/blog-news">
               View All Articles <ArrowRight className="size-4" aria-hidden />
             </Link>
           </Button>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

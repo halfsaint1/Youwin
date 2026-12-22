@@ -19,7 +19,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       className={cn(
         "fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
-        className
+        className,
       )}
       {...props}
     />
@@ -44,12 +44,12 @@ function SheetContent({
             "right-0 data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
           side === "left" &&
             "left-0 data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
-          className
+          className,
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-5 top-5 rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <SheetPrimitive.Close className="absolute right-5 top-5 rounded-full p-3 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <X className="size-5" />
           <span className="sr-only">Close menu</span>
         </SheetPrimitive.Close>

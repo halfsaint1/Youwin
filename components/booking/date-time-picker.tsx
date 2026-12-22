@@ -42,6 +42,8 @@ export function localTimeFor(dateKey: string, time: string) {
   const label = instant.toLocaleString("en-GB", {
     timeZone: zone,
     weekday: "short",
+    day: "numeric",
+    month: "short",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
@@ -71,12 +73,15 @@ export function DateTimePicker({
   const available = useMemo(() => new Set(availableDates), [availableDates]);
   const months = useMemo(
     () => [...new Set(availableDates.map((d) => d.slice(0, 7)))],
-    [availableDates]
+    [availableDates],
   );
   const [monthIndex, setMonthIndex] = useState(() =>
-    Math.max(0, months.indexOf((date || availableDates[0] || today).slice(0, 7)))
+    Math.max(
+      0,
+      months.indexOf((date || availableDates[0] || today).slice(0, 7)),
+    ),
   );
-  const month = months[monthIndex] ?? today.slice(0, 7);
+  const month = months[monthIndex] ?? months[0] ?? today.slice(0, 7);
   const cells = monthGrid(month);
 
   const slots = date ? slotsForDate(date, now) : [];
@@ -91,10 +96,13 @@ export function DateTimePicker({
     .filter((p) => p.slots.length > 0);
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-10">
+    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_17.5rem] xl:gap-10">
       <div>
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-ink" aria-live="polite">
+        <div className="flex items-center justify-between border-b border-ink/10 pb-4">
+          <h3
+            className="text-lg font-bold tracking-tight text-ink"
+            aria-live="polite"
+          >
             {formatMonth(month)}
           </h3>
           <div className="flex gap-2">
@@ -103,7 +111,7 @@ export function DateTimePicker({
               onClick={() => setMonthIndex((i) => Math.max(0, i - 1))}
               disabled={monthIndex === 0}
               aria-label="Previous month"
-              className="flex size-9 items-center justify-center rounded-full border text-ink transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-30"
+              className="flex size-9 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-30"
             >
               <ChevronLeft className="size-4" aria-hidden />
             </button>
@@ -114,7 +122,7 @@ export function DateTimePicker({
               }
               disabled={monthIndex >= months.length - 1}
               aria-label="Next month"
-              className="flex size-9 items-center justify-center rounded-full border text-ink transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-30"
+              className="flex size-9 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-30"
             >
               <ChevronRight className="size-4" aria-hidden />
             </button>
@@ -122,16 +130,15 @@ export function DateTimePicker({
         </div>
 
         <div
-          role="grid"
+          role="group"
           aria-label={`Choose a date in ${formatMonth(month)}`}
           className="mt-5"
         >
-          <div role="row" className="grid grid-cols-7 gap-1.5">
+          <div className="grid grid-cols-7 gap-1.5">
             {WEEKDAYS.map((day) => (
               <div
                 key={day}
-                role="columnheader"
-                className="pb-2 text-center font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground"
+                className="pb-2 text-center font-sans text-[0.6875rem] font-semibold uppercase tracking-normal text-muted-foreground sm:tracking-[0.12em]"
               >
                 {day}
               </div>
@@ -139,12 +146,12 @@ export function DateTimePicker({
           </div>
           <div className="grid grid-cols-7 gap-1.5">
             {cells.map((cell, i) => {
-              if (!cell) return <div key={`blank-${i}`} role="gridcell" />;
+              if (!cell) return <div key={`blank-${i}`} />;
               const isAvailable = available.has(cell);
               const isSelected = cell === date;
               const isToday = cell === today;
               return (
-                <div key={cell} role="gridcell">
+                <div key={cell}>
                   <button
                     type="button"
                     disabled={!isAvailable}
@@ -152,12 +159,12 @@ export function DateTimePicker({
                     aria-label={`${formatDateLong(cell)}${isAvailable ? "" : ", unavailable"}`}
                     onClick={() => onDateChange(cell)}
                     className={cn(
-                      "relative flex aspect-square w-full items-center justify-center rounded-xl text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "relative flex min-h-11 w-full items-center justify-center rounded-lg border text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isSelected
-                        ? "bg-brand text-white shadow-[0_8px_20px_-8px_rgba(45,90,5,0.6)]"
+                        ? "border-brand bg-brand font-semibold text-white"
                         : isAvailable
-                          ? "bg-brand-soft/60 text-brand hover:bg-brand-soft"
-                          : "cursor-not-allowed text-muted-foreground/35"
+                          ? "border-ink/12 bg-white text-ink hover:border-brand/60 hover:bg-cream"
+                          : "cursor-not-allowed border-transparent bg-transparent text-ink/25",
                     )}
                   >
                     {Number(cell.slice(8))}
@@ -166,7 +173,7 @@ export function DateTimePicker({
                         aria-hidden
                         className={cn(
                           "absolute bottom-1.5 size-1 rounded-full",
-                          isSelected ? "bg-lime" : "bg-brand"
+                          isSelected ? "bg-lime" : "bg-brand",
                         )}
                       />
                     )}
@@ -178,25 +185,30 @@ export function DateTimePicker({
         </div>
 
         <p className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
-          <Globe className="size-3.5" aria-hidden />
+          <Globe className="size-3.5 shrink-0" aria-hidden />
           Times are shown in {BOOKING_TIMEZONE_LABEL}. Sundays are closed.
         </p>
       </div>
 
-      <div className="xl:border-l xl:pl-10">
+      <div className="xl:border-l xl:border-ink/10 xl:pl-9">
         {date ? (
           <>
-            <p className="font-semibold text-ink">{formatDateLong(date)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {slots.length} {slots.length === 1 ? "time" : "times"} available
-            </p>
+            <div className="border-b border-ink/10 pb-4">
+              <p role="status" className="text-base font-bold text-ink">
+                {formatDateLong(date)}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {slots.length} {slots.length === 1 ? "time" : "times"} available
+                to request
+              </p>
+            </div>
             <div className="mt-5 max-h-[22rem] space-y-5 overflow-y-auto pr-1">
               {grouped.map((group) => (
                 <fieldset key={group.label}>
-                  <legend className="mb-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
+                  <legend className="mb-2.5 font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {group.label}
                   </legend>
-                  <div className="grid grid-cols-3 gap-2 xl:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-2">
                     {group.slots.map((slot) => {
                       const selected = slot === time;
                       return (
@@ -206,10 +218,10 @@ export function DateTimePicker({
                           aria-pressed={selected}
                           onClick={() => onTimeChange(slot)}
                           className={cn(
-                            "rounded-xl border py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            "min-h-10 rounded-lg border px-2 py-2 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                             selected
                               ? "border-brand bg-brand text-white"
-                              : "border-border bg-white text-ink hover:border-brand hover:text-brand"
+                              : "border-ink/15 bg-white text-ink hover:border-brand/60 hover:bg-cream",
                           )}
                         >
                           {formatTime(slot)}
@@ -222,10 +234,10 @@ export function DateTimePicker({
             </div>
           </>
         ) : (
-          <div className="flex h-full min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-10 text-center">
-            <p className="font-semibold text-ink">Pick a date</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Available times will appear here.
+          <div className="flex h-full min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-ink/15 bg-cream/60 px-6 py-10 text-center">
+            <p className="text-sm font-semibold text-ink">Select a date</p>
+            <p className="mt-1.5 max-w-[14rem] text-xs leading-relaxed text-muted-foreground">
+              Available Lagos time slots will appear here once you choose a day.
             </p>
           </div>
         )}

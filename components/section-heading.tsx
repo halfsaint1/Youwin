@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { Reveal } from "@/components/motion";
 
 export function SectionHeading({
   eyebrow,
@@ -17,11 +16,11 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <Reveal
+    <div
       className={cn(
         "max-w-2xl",
         align === "center" && "mx-auto text-center",
-        className
+        className,
       )}
     >
       {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
@@ -31,6 +30,6 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </Reveal>
+    </div>
   );
 }

@@ -1,155 +1,114 @@
 "use client";
-
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, BadgeCheck, Quote, Star } from "lucide-react";
-
-import { carouselTestimonials } from "@/lib/content";
-import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { carouselTestimonials as stories } from "@/lib/content";
 
 export function TestimonialsCarousel() {
   const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
-  const testimonial = carouselTestimonials[index];
-
-  const go = useCallback((dir: number) => {
-    setDirection(dir);
-    setIndex(
-      (i) =>
-        (i + dir + carouselTestimonials.length) % carouselTestimonials.length
-    );
-  }, []);
-
-  useEffect(() => {
-    if (reduce || paused) return;
-    const timer = setInterval(() => go(1), 8000);
-    return () => clearInterval(timer);
-  }, [go, index, reduce, paused]);
+  const t = stories[index];
+  const move = (d: number) =>
+    setIndex((i) => (i + d + stories.length) % stories.length);
 
   return (
     <section
-      className="border-y bg-sand"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+      className="bg-white"
+      aria-label="Student testimonials"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") move(1);
+        if (e.key === "ArrowLeft") move(-1);
       }}
     >
-      <div className="container-site grid gap-12 py-24 sm:py-32 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
-        {/* Left rail */}
-        <div className="flex flex-col justify-between gap-10">
+      <div className="container-site section-pad">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Testimonials</p>
-            <h2 className="text-heading mt-4 text-balance text-ink">
-              What Our Students Say
-            </h2>
-            <p className="mt-5 max-w-sm text-pretty leading-relaxed text-muted-foreground">
-              Real journeys, real approvals, in our students&apos; own words.
-            </p>
+            <p className="eyebrow">Student Stories</p>
+            <h2 className="text-heading mt-3">What Our Students Say</h2>
           </div>
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => go(-1)}
-              aria-label="Previous testimonial"
-              className="flex size-12 items-center justify-center rounded-full border bg-white text-ink transition-all hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <ArrowLeft className="size-5" aria-hidden />
-            </button>
-            <button
-              onClick={() => go(1)}
-              aria-label="Next testimonial"
-              className="flex size-12 items-center justify-center rounded-full border bg-white text-ink transition-all hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <ArrowRight className="size-5" aria-hidden />
-            </button>
-            <p
-              className="ml-2 font-mono text-xs tracking-[0.2em] text-muted-foreground"
-              aria-live="polite"
-            >
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(carouselTestimonials.length).padStart(2, "0")}
-            </p>
-          </div>
+          <Link href="/testimonials" className="inline-action">
+            All testimonials <ArrowUpRight size={18} aria-hidden />
+          </Link>
         </div>
 
-        {/* Featured story card */}
-        <div className="relative overflow-hidden rounded-[2rem] border bg-white shadow-[0_1px_2px_rgba(27,29,35,0.04)]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.figure
-              key={testimonial.name + index}
-              initial={reduce ? false : { opacity: 0, x: 48 * direction }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduce ? undefined : { opacity: 0, x: -48 * direction }}
-              transition={{ duration: 0.45, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="grid sm:grid-cols-[0.4fr_0.6fr]"
-            >
-              {/* Portrait panel */}
-              <div className="relative min-h-56 sm:min-h-0">
-                {testimonial.image && (
-                  <Image
-                    src={testimonial.image}
-                    alt={`Portrait of ${testimonial.name}`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 26vw"
-                    className="object-cover"
-                  />
-                )}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"
-                />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <p className="text-base font-semibold text-white">
-                    {testimonial.name}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/80">
-                    {testimonial.role} · {testimonial.country}
-                  </p>
-                </div>
-              </div>
+        <figure
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-10 grid overflow-hidden rounded-xl border border-ink/10 lg:grid-cols-[18rem_1fr]"
+        >
+          <figcaption className="order-2 flex flex-col justify-between border-t border-ink/10 bg-white p-6 sm:p-8 lg:order-1 lg:border-t-0 lg:border-r lg:p-10">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
+                {t.country}
+              </span>
+              <strong className="mt-3 block text-lg font-bold tracking-tight text-ink">
+                {t.name}
+              </strong>
+              <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                {t.role}
+              </span>
+            </div>
 
-              {/* Quote panel */}
-              <div className="relative flex flex-col p-7 sm:p-10">
-                <Quote
-                  aria-hidden
-                  className="absolute right-7 top-7 size-12 fill-brand-soft text-brand-soft sm:size-16"
-                />
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <div
-                    className="flex gap-1 text-brand"
-                    aria-label="5 out of 5 stars"
+            <div className="mt-8 flex items-center justify-between gap-4 border-t border-ink/10 pt-5">
+              <span className="text-xs font-semibold tracking-[0.12em] text-muted-foreground tabular-nums">
+                {String(index + 1).padStart(2, "0")} /{" "}
+                {String(stories.length).padStart(2, "0")}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="story-switch border-ink/15 bg-white text-ink hover:border-brand hover:text-brand"
+                  aria-label="Previous testimonial"
+                  onClick={() => move(-1)}
+                >
+                  <ArrowLeft aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  className="story-switch border-ink/15 bg-white text-ink hover:border-brand hover:text-brand"
+                  aria-label="Next testimonial"
+                  onClick={() => move(1)}
+                >
+                  <ArrowRight aria-hidden />
+                </button>
+              </div>
+            </div>
+          </figcaption>
+
+          <div className="order-1 flex flex-col justify-between bg-cream p-6 sm:p-10 lg:order-2 lg:p-14">
+            <blockquote className="text-[clamp(1.2rem,1.95vw,1.65rem)] font-medium leading-[1.55] tracking-[-0.02em] text-ink">
+              “{t.quote}”
+            </blockquote>
+
+            <div
+              className="mt-8 flex items-center gap-0.5 pt-2"
+              role="group"
+              aria-label="Select testimonial"
+            >
+              {stories.map((story, i) => {
+                const active = i === index;
+                return (
+                  <button
+                    key={story.name}
+                    type="button"
+                    aria-label={`Show testimonial from ${story.name}`}
+                    aria-pressed={active}
+                    onClick={() => setIndex(i)}
+                    className="flex min-h-8 min-w-7 items-center justify-center px-1 py-2"
                   >
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="size-4 fill-current"
-                        aria-hidden
-                      />
-                    ))}
-                  </div>
-                  <p className="flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">
-                    <BadgeCheck className="size-3.5 text-brand" aria-hidden />
-                    Verified client story
-                  </p>
-                </div>
-                <blockquote className="relative mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink sm:text-xl sm:leading-normal">
-                  “{testimonial.quote}”
-                </blockquote>
-                <figcaption className="mt-auto pt-7">
-                  <div className="flex flex-wrap gap-2 border-t pt-5">
-                    {testimonial.tags.map((tag) => (
-                      <Badge key={tag}>{tag}</Badge>
-                    ))}
-                  </div>
-                </figcaption>
-              </div>
-            </motion.figure>
-          </AnimatePresence>
-        </div>
+                    <span
+                      aria-hidden
+                      className={`block h-[3px] transition-all duration-300 ${
+                        active
+                          ? "w-8 bg-brand"
+                          : "w-5 bg-ink/15 hover:bg-ink/35"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
   );

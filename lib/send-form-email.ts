@@ -21,23 +21,29 @@ export async function sendFormEmail({
 
   if (!host || !user || !pass) {
     throw new Error(
-      "Email delivery is not configured. Add SMTP settings to the server environment."
+      "Email delivery is not configured. Add SMTP settings to the server environment.",
     );
   }
 
   const transporter = nodemailer.createTransport({
     host,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
+    disableFileAccess: true,
+    disableUrlAccess: true,
     port,
     secure: port === 465,
     auth: { user, pass },
     ...(port === 587 ? { requireTLS: true } : {}),
   });
 
-  await transporter.sendMail({
+  const result = await transporter.sendMail({
     from: `"YouWin Website" <${from}>`,
     to: site.formsEmail,
     replyTo,
     subject,
     text,
   });
+  if (!result.accepted.length) throw new Error("Delivery rejected");
 }

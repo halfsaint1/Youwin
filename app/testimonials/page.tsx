@@ -1,115 +1,81 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { Quote, Star } from "lucide-react";
-
-import { caseStudies, homeTestimonials } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+const description =
+  "Real stories from YouWin students now studying in the UK, Ireland, Canada, and Australia, from first consultation to visa approval and beyond.";
+import { homeTestimonials, caseStudies } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
-import { Stagger, StaggerItem } from "@/components/motion";
-import { Badge } from "@/components/ui/badge";
 import { CtaBand } from "@/components/sections/cta-band";
 
-export const metadata: Metadata = {
+export const metadata = {
+  ...pageMetadata("Student Success Stories", description, "/testimonials"),
   title: "Student Success Stories",
-  description:
-    "Real stories from YouWin students now studying in the UK, Ireland, Canada, and Australia, from first consultation to visa approval and beyond.",
+  description,
   alternates: { canonical: "/testimonials" },
 };
-
-function TestimonialCard({
-  quote,
-  name,
-  role,
-  country,
-  tags,
-  image,
-}: (typeof caseStudies)[number]) {
-  return (
-    <figure className="flex h-full flex-col rounded-3xl border bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brand/20 hover:shadow-[0_16px_40px_rgba(45,90,5,0.10)]">
-      <div className="flex items-center justify-between">
-        <Quote
-          className="size-8 fill-brand-soft text-brand-soft"
-          aria-hidden
-        />
-        <span className="flex gap-0.5 text-brand" aria-label="5 out of 5 stars">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} className="size-3.5 fill-current" aria-hidden />
-          ))}
-        </span>
-      </div>
-      <blockquote className="mt-5 flex-1 text-pretty leading-relaxed text-ink">
-        “{quote}”
-      </blockquote>
-      <figcaption className="mt-6 border-t pt-5">
-        <div className="flex items-center gap-4">
-          {image && (
-            <div className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-brand-soft">
-              <Image
-                src={image}
-                alt={`Portrait of ${name}`}
-                fill
-                sizes="56px"
-                className="object-cover object-top"
-              />
-            </div>
-          )}
-          <div>
-            <p className="font-semibold text-ink">{name}</p>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              {role} · {country}
-            </p>
-          </div>
-        </div>
-        <div className="mt-3.5 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <Badge key={tag}>{tag}</Badge>
-          ))}
-        </div>
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function TestimonialsPage() {
   return (
     <>
       <PageHero
         breadcrumb="Testimonials"
         title="What Our Students Say"
-        description="Real journeys, real approvals, from first consultation to arrival day."
+        description="Real journeys from first consultation to arrival day across the UK, Ireland, Canada, and Australia."
       />
-
-      <section className="container-site py-20 sm:py-24">
-        <SectionHeading
-          eyebrow="Case Overview"
-          title="Student Case Studies"
-          description="A closer look at how we guided these students from application to arrival."
-        />
-        <Stagger className="mt-14 grid gap-6 md:grid-cols-2">
-          {caseStudies.map((t) => (
-            <StaggerItem key={t.name} className="h-full">
-              <TestimonialCard {...t} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
-
-      <section className="bg-sand">
-        <div className="container-site py-20 sm:py-24">
-          <SectionHeading
-            eyebrow="More Stories"
-            title="Trusted by Students and Families"
-          />
-          <Stagger className="mt-14 grid gap-6 md:grid-cols-2">
-            {homeTestimonials.map((t) => (
-              <StaggerItem key={t.name} className="h-full">
-                <TestimonialCard {...t} />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
+      {[
+        {
+          eyebrow: "In-depth journeys",
+          heading: "Student Case Studies",
+          intro:
+            "A closer look at how we guided these students and families from application to arrival.",
+          stories: caseStudies,
+          bg: "bg-white",
+        },
+        {
+          eyebrow: "Student voices",
+          heading: "Trusted by Students and Families",
+          intro: null,
+          stories: homeTestimonials,
+          bg: "bg-cream border-t border-ink/8",
+        },
+      ].map((group) => (
+        <section key={group.heading} className={group.bg}>
+          <div className="container-site section-pad">
+            <p className="eyebrow">{group.eyebrow}</p>
+            <h2 className="mt-2 text-heading">{group.heading}</h2>
+            {group.intro && (
+              <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+                {group.intro}
+              </p>
+            )}
+            <div className="mt-10 divide-y divide-ink/12 border-y border-ink/12">
+              {group.stories.map((t) => (
+                <figure
+                  key={t.name}
+                  className="grid gap-6 py-9 md:grid-cols-[16rem_1fr] md:gap-14 md:py-11"
+                >
+                  <figcaption>
+                    <strong className="block text-lg font-bold tracking-tight text-ink">
+                      {t.name}
+                    </strong>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {t.role}
+                    </p>
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand">
+                      {t.country}
+                    </p>
+                  </figcaption>
+                  <div className="max-w-3xl">
+                    <blockquote className="text-lg font-medium leading-[1.55] tracking-[-0.02em] text-ink sm:text-xl md:text-[1.4rem]">
+                      “{t.quote}”
+                    </blockquote>
+                    <p className="mt-5 text-xs font-medium text-muted-foreground">
+                      {t.tags.join(" · ")}
+                    </p>
+                  </div>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
       <CtaBand />
     </>
   );

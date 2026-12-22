@@ -1,43 +1,55 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/content";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
-
-export function ServicesGrid() {
+export function ServicesGrid({ full = false }: { full?: boolean }) {
   return (
-    <section className="relative border-y bg-sand">
-      {/* Faint dot-grid texture, echoing the hero background */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(27,29,35,0.05)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(75deg,black,transparent_60%)]"
-      />
-      <div className="container-site relative grid gap-12 py-24 sm:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <Reveal className="lg:sticky lg:top-36 lg:self-start">
-          <p className="eyebrow">Our Services</p>
-          <h2 className="text-heading mt-4 text-balance text-ink">
-            Get Expert Support at Every Stage
-          </h2>
-          <p className="mt-5 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            From your first consultation to your first day on campus, our team
-            handles the details that make the difference.
-          </p>
-        </Reveal>
-
-        <Stagger className="grid gap-5 sm:grid-cols-2">
-          {services.map((service) => (
-            <StaggerItem key={service.slug} className="h-full">
-              <div className="group flex h-full flex-col rounded-3xl border border-transparent bg-white p-8 shadow-[0_1px_2px_rgba(27,29,35,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/20 hover:shadow-[0_20px_48px_rgba(45,90,5,0.12)]">
-                <span className="flex size-13 items-center justify-center rounded-2xl bg-brand-soft text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-lime">
-                  <service.icon className="size-6" aria-hidden />
-                </span>
-                <h3 className="mt-7 text-lg font-semibold text-ink">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {service.description}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+    <section className="container-site section-pad grid gap-8 lg:gap-20 lg:grid-cols-[.8fr_1.5fr]">
+      <div className="lg:sticky lg:top-32 self-start">
+        <h2 className="text-heading">
+          {full ? "Our Services" : "Expert Support at Every Step"}
+        </h2>
+        <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
+          From your first consultation to your first day on campus, our team
+          handles the details that make the difference.
+        </p>
+        <Link
+          className="inline-action mt-5"
+          href={full ? "/book-consultation" : "/services"}
+        >
+          {full ? "Book a Free Consultation" : "Explore Our Services"}{" "}
+          <ArrowRight size={18} />
+        </Link>
+      </div>
+      <div className="border-b border-ink/10">
+        {services.map((s, i) => (
+          <article
+            id={s.slug}
+            key={s.slug}
+            className="group grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-3 border-t border-ink/10 px-2 py-7 transition-colors duration-200 hover:bg-cream/70 sm:grid-cols-[auto_1fr_auto] sm:px-4"
+          >
+            <span className="mt-0.5 inline-flex size-8 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+              0{i + 1}
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                {s.title}
+              </h3>
+              <p className="mt-2 max-w-lg leading-relaxed text-muted-foreground">
+                {s.description}
+              </p>
+            </div>
+            <Link
+              className="inline-action col-start-2 self-center sm:col-start-auto"
+              href={full ? "/apply" : "/services#" + s.slug}
+              aria-label={
+                (full ? "Apply Now for " : "How we help with ") + s.title
+              }
+            >
+              {full ? "Apply Now" : "How we help"}
+              <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </article>
+        ))}
       </div>
     </section>
   );

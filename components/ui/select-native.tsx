@@ -10,12 +10,12 @@ function SelectNative({
   ...props
 }: React.ComponentProps<"select">) {
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <select
         data-slot="select"
         className={cn(
-          "flex h-11 w-full appearance-none rounded-lg border border-input bg-background px-4 pr-10 text-sm shadow-xs transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50",
-          className
+          "flex h-12 min-w-0 w-full appearance-none [-webkit-appearance:none] [-moz-appearance:none] bg-none rounded-lg border border-[#828d85] bg-white px-4 pr-10 text-[0.97rem] text-ink aria-invalid:border-destructive transition-colors duration-150 hover:border-ink/60 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50",
+          className,
         )}
         {...props}
       >

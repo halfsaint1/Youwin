@@ -1,128 +1,115 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
-
-import { nav, site } from "@/lib/site";
-import { Button } from "@/components/ui/button";
+import { nav, site, studyAbroadNav } from "@/lib/site";
 import {
   FacebookIcon,
   InstagramIcon,
-  LinkedInIcon,
+  WhatsAppIcon,
   XIcon,
-} from "@/components/social-icons";
+} from "./social-icons";
+import { Wordmark } from "./wordmark";
 
-const socials = [
-  { label: "Facebook", href: site.social.facebook, icon: FacebookIcon },
-  { label: "X (Twitter)", href: "#", icon: XIcon },
-  { label: "LinkedIn", href: "#", icon: LinkedInIcon },
-  { label: "Instagram", href: "#", icon: InstagramIcon },
+const columns = [
+  { title: "YouWin", links: nav },
+  { title: "Study Abroad", links: studyAbroadNav },
 ];
-
-function ColumnLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="flex items-center gap-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-brand">
-      <span aria-hidden className="h-px w-5 bg-lime" />
-      {children}
-    </h2>
-  );
-}
-
+const contacts = [
+  { icon: FacebookIcon, label: "Facebook", href: site.social.facebook },
+  { icon: XIcon, label: "X", href: site.social.x },
+  { icon: InstagramIcon, label: "Instagram", href: site.social.instagram },
+  { icon: WhatsAppIcon, label: "WhatsApp", href: site.whatsappHref },
+];
 export function Footer() {
   return (
-    <footer className="relative border-t bg-cream">
-      {/* Faint dot-grid texture, echoing the hero background */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(27,29,35,0.04)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(255deg,black,transparent_55%)]"
-      />
-
-      {/* Main columns — equal widths, equal gaps, shared baseline */}
-      <div className="container-site relative grid gap-10 py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-3">
-        <div>
-          <Image
-            src="/images/youwin-logo.png"
-            alt="YouWin Educational Consulting"
-            width={182}
-            height={48}
-            className="h-12 w-auto"
-          />
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            {site.description}
-          </p>
-          <ul className="mt-6 flex gap-2.5">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  aria-label={s.label}
-                  {...(s.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="flex size-10 items-center justify-center rounded-full border border-ink/10 bg-white text-muted-foreground shadow-[0_1px_2px_rgba(27,29,35,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-white"
-                >
-                  <s.icon className="size-4" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <ColumnLabel>Links</ColumnLabel>
-          <ul className="mt-5 space-y-3">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group inline-flex items-center gap-1 text-sm text-ink/80 transition-colors hover:text-brand"
-                >
-                  {item.label}
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-3 -translate-x-0.5 translate-y-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <ColumnLabel>Get Started</ColumnLabel>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            Get expert guidance tailored to your goals.
-          </p>
-          <ul className="mt-4 space-y-3 text-sm text-ink/80">
-            {site.phones.map((phone) => (
-              <li key={phone}>
-                <a
-                  href={`tel:${phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2.5 transition-colors hover:text-brand"
-                >
-                  <Phone className="size-4 text-brand" aria-hidden /> {phone}
-                </a>
-              </li>
-            ))}
-            <li>
+    <footer className="footer-surface text-sm text-white/90">
+      <div className="container-site relative z-10">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-9 pt-12 pb-10 lg:flex lg:items-start lg:justify-between lg:gap-10 lg:py-14">
+          <div className="col-span-2 lg:max-w-[19rem] xl:max-w-[24rem]">
+            <Link className="inline-block" href="/">
+              <Wordmark inverse />
+            </Link>
+            <p className="mt-4 leading-6 text-[#b8c0c8] max-w-md">
+              {site.description}
+            </p>
+            <ul
+              className="flex flex-wrap gap-3 mt-5"
+              aria-label="Social channels"
+            >
+              {contacts.map((c) => (
+                <li key={c.label}>
+                  <a
+                    data-icon
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={c.label}
+                    className="size-11 grid place-items-center rounded-full border border-white/30 text-white hover:bg-lime hover:text-ink"
+                  >
+                    <c.icon className="size-[18px]" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {columns.map((group) => (
+            <nav
+              key={group.title}
+              aria-label={group.title}
+              className="lg:shrink-0"
+            >
+              <h2 className="font-semibold text-base mb-2.5 text-white">
+                {group.title}
+              </h2>
+              <ul className="space-y-0.5">
+                {group.links.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      className="inline-flex items-center min-h-8 py-1 lg:whitespace-nowrap hover:text-lime"
+                      href={item.href}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className="col-span-2 lg:max-w-[19rem]">
+            <h2 className="font-semibold text-base text-white mb-2.5">
+              Get in touch
+            </h2>
+            <address className="not-italic text-[#b8c0c8] leading-6 grid gap-1.5">
+              <p>{site.address.full}</p>
+              <p>{site.addressUK.full}</p>
+            </address>
+            <div className="mt-2.5 flex flex-col items-start">
               <a
-                href={`mailto:${site.email}`}
-                className="flex items-center gap-2.5 transition-colors hover:text-brand"
+                className="break-all hover:text-lime"
+                href={"mailto:" + site.email}
               >
-                <Mail className="size-4 text-brand" aria-hidden /> {site.email}
+                {site.email}
               </a>
-            </li>
-          </ul>
-          <Button asChild className="mt-6">
-            <Link href="/book-consultation">Book Free Consultation</Link>
-          </Button>
+              {site.phones.map((p) => (
+                <a
+                  className="hover:text-lime"
+                  key={p}
+                  href={"tel:" + p.replaceAll(" ", "")}
+                >
+                  {p}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div className="relative border-t">
-        <div className="container-site py-5 text-center font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-          <p>
-            Copyright © {new Date().getFullYear()} YouWin Education Consulting
-          </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 py-4 border-t border-white/10 text-[.825rem]">
+          <span className="mr-auto max-md:w-full py-1 text-white/65">
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <Link
+            className="inline-flex items-center min-h-8 py-1 hover:text-lime"
+            href="/contact"
+          >
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>

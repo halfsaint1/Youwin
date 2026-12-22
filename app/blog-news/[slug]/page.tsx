@@ -16,12 +16,7 @@ import {
 } from "lucide-react";
 
 import { site } from "@/lib/site";
-import {
-  getPost,
-  getRelatedPosts,
-  posts,
-  type PostBlock,
-} from "@/lib/posts";
+import { getPost, getRelatedPosts, posts, type PostBlock } from "@/lib/posts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -55,6 +50,7 @@ export async function generateMetadata({
     keywords: post.keywords,
     alternates: { canonical: `/blog-news/${post.slug}` },
     openGraph: {
+      url: "/blog-news/" + post.slug,
       type: "article",
       title: post.title,
       description: post.excerpt,
@@ -88,14 +84,14 @@ function Block({ block }: { block: PostBlock }) {
       return (
         <h2
           id={headingId(block.text)}
-          className="mt-14 scroll-mt-28 text-balance text-2xl font-bold tracking-tight text-ink first:mt-0 sm:text-[1.875rem] sm:leading-tight"
+          className="mt-14 scroll-mt-28 text-balance text-2xl font-bold tracking-tight text-ink first:mt-0 sm:text-[2rem] sm:leading-tight"
         >
           {block.text}
         </h2>
       );
     case "h3":
       return (
-        <h3 className="mt-9 text-xl font-semibold tracking-tight text-ink">
+        <h3 className="mt-9 text-xl font-bold tracking-tight text-ink">
           {block.text}
         </h3>
       );
@@ -132,7 +128,7 @@ function Block({ block }: { block: PostBlock }) {
             >
               <span
                 aria-hidden
-                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft font-mono text-xs font-semibold text-brand"
+                className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand"
               >
                 {i + 1}
               </span>
@@ -153,14 +149,12 @@ function Block({ block }: { block: PostBlock }) {
 
 function ConsultationCard() {
   return (
-    <div className="rounded-3xl bg-ink p-6 text-white">
-      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-lime">
-        Free consultation
-      </p>
-      <p className="mt-3 text-lg font-semibold leading-snug">
+    <div className="rounded-xl border border-ink/10 bg-cream p-6 text-ink">
+      <p className="eyebrow">Free consultation</p>
+      <p className="mt-3 text-lg font-bold leading-snug tracking-tight text-ink">
         Not sure this applies to you? Talk it through with a YouWin adviser.
       </p>
-      <Button asChild className="mt-5 w-full bg-lime text-ink hover:bg-lime/90">
+      <Button asChild className="mt-5 w-full">
         <Link href="/book-consultation">
           Book a free call <ArrowRight aria-hidden />
         </Link>
@@ -169,9 +163,9 @@ function ConsultationCard() {
         href={site.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 flex items-center justify-center gap-2 rounded-full border border-white/20 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10"
+        className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg border border-ink/15 bg-white py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
       >
-        <WhatsAppIcon className="size-4" aria-hidden />
+        <WhatsAppIcon className="size-4 text-brand" aria-hidden />
         Chat on WhatsApp
       </a>
     </div>
@@ -197,7 +191,7 @@ export default async function BlogPostPage({
   const toc: TocItem[] = post.body
     .filter(
       (block): block is Extract<PostBlock, { type: "h2" }> =>
-        block.type === "h2"
+        block.type === "h2",
     )
     .map((block) => ({ id: headingId(block.text), text: block.text }));
   toc.push({ id: "faq", text: "Frequently asked questions" });
@@ -215,7 +209,10 @@ export default async function BlogPostPage({
     publisher: {
       "@type": "EducationalOrganization",
       name: site.name,
-      logo: { "@type": "ImageObject", url: `${site.url}/images/youwin-logo.png` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${site.url}/images/youwin-logo.png`,
+      },
     },
     mainEntityOfPage: postUrl,
   };
@@ -235,7 +232,12 @@ export default async function BlogPostPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Blog & News", item: `${site.url}/blog-news` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog & News",
+        item: `${site.url}/blog-news`,
+      },
       { "@type": "ListItem", position: 3, name: post.title },
     ],
   };
@@ -258,20 +260,15 @@ export default async function BlogPostPage({
 
       <article>
         <header className="relative overflow-hidden bg-cream">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -left-32 -top-20 size-96 rounded-full bg-brand-soft blur-[110px]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-20 top-10 size-72 rounded-full bg-lime/20 blur-[100px]"
-          />
           <div className="container-site relative pb-36 pt-10 sm:pb-44 sm:pt-14">
-            <div className="mx-auto max-w-4xl animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700">
+            <div className="mx-auto max-w-4xl">
               <nav aria-label="Breadcrumb">
-                <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                <ol className="flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                   <li>
-                    <Link href="/" className="transition-colors hover:text-brand">
+                    <Link
+                      href="/"
+                      className="transition-colors hover:text-brand"
+                    >
                       Home
                     </Link>
                   </li>
@@ -307,7 +304,7 @@ export default async function BlogPostPage({
                 <p className="flex items-center gap-2.5 font-medium text-ink">
                   <span
                     aria-hidden
-                    className="flex size-9 items-center justify-center rounded-full bg-brand font-mono text-[0.6875rem] font-semibold text-lime"
+                    className="flex size-9 items-center justify-center rounded-full bg-brand text-xs font-semibold text-lime"
                   >
                     YW
                   </span>
@@ -336,7 +333,7 @@ export default async function BlogPostPage({
         </header>
 
         <div className="container-site">
-          <div className="relative mx-auto -mt-28 aspect-[16/9] max-w-5xl overflow-hidden rounded-[2rem] bg-muted shadow-[0_30px_70px_-25px_rgba(27,29,35,0.35)] sm:-mt-36">
+          <div className="relative mx-auto -mt-28 aspect-[16/9] max-w-5xl overflow-hidden rounded-2xl bg-muted shadow-soft ring-1 ring-ink/8 sm:-mt-36">
             <Image
               src={post.image}
               alt={post.imageAlt}
@@ -351,7 +348,7 @@ export default async function BlogPostPage({
         <div className="container-site py-14 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
             <div className="min-w-0 max-w-3xl">
-              <details className="group rounded-2xl border bg-muted/40 lg:hidden">
+              <details className="group rounded-lg border bg-muted/40 lg:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   In this guide
                   <ChevronRight
@@ -362,7 +359,7 @@ export default async function BlogPostPage({
                 <ol className="space-y-2 border-t px-5 py-4 text-sm">
                   {toc.map((item, i) => (
                     <li key={item.id} className="flex gap-3">
-                      <span className="font-mono text-xs text-brand">
+                      <span className="text-xs text-brand">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <a
@@ -389,7 +386,7 @@ export default async function BlogPostPage({
                 <Accordion
                   type="single"
                   collapsible
-                  className="mt-6 rounded-3xl border bg-white px-6 sm:px-8"
+                  className="mt-6 rounded-2xl border border-ink/10 bg-white px-6 shadow-[0_12px_32px_-24px_rgba(16,47,36,0.14)] sm:px-8"
                 >
                   {post.faq.map((item, i) => (
                     <AccordionItem key={item.question} value={`faq-${i}`}>
@@ -400,7 +397,7 @@ export default async function BlogPostPage({
                 </Accordion>
               </section>
 
-              <section className="mt-12 rounded-3xl border bg-cream p-7 sm:p-8">
+              <section className="mt-12 rounded-2xl border border-ink/10 bg-cream p-7 sm:p-8">
                 <h2 className="text-lg font-bold text-ink">Official sources</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Rules and deadlines can change. Confirm current details with
@@ -450,14 +447,14 @@ export default async function BlogPostPage({
                 </section>
               )}
 
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border px-6 py-5">
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-lg border px-5 py-5 sm:px-6">
                 <p className="font-semibold text-ink">
                   Found this useful? Share it with a friend.
                 </p>
                 <ShareButtons url={postUrl} title={post.title} />
               </div>
 
-              <aside className="mt-12 rounded-3xl bg-brand-soft p-7 sm:p-10">
+              <aside className="mt-12 rounded-lg bg-brand-soft p-5 sm:p-10">
                 <h2 className="text-xl font-bold text-ink sm:text-2xl">
                   Ready to start your application?
                 </h2>
@@ -481,7 +478,7 @@ export default async function BlogPostPage({
                     {site.email}
                   </a>
                 </div>
-                <Button asChild className="mt-6">
+                <Button asChild className="mt-6 w-full sm:w-auto">
                   <Link href="/book-consultation">
                     Book Free Consultation <ArrowRight aria-hidden />
                   </Link>
@@ -494,9 +491,9 @@ export default async function BlogPostPage({
               >
                 <Link
                   href={`/blog-news/${previousPost.slug}`}
-                  className="group rounded-2xl border p-5 transition-colors hover:border-brand/30"
+                  className="group rounded-lg border p-5 transition-colors hover:border-brand/30"
                 >
-                  <span className="flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.12em] text-muted-foreground">
                     <ArrowLeft className="size-3.5" aria-hidden /> Previous
                   </span>
                   <span className="mt-2 block font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
@@ -505,9 +502,9 @@ export default async function BlogPostPage({
                 </Link>
                 <Link
                   href={`/blog-news/${nextPost.slug}`}
-                  className="group rounded-2xl border p-5 text-right transition-colors hover:border-brand/30"
+                  className="group rounded-lg border p-5 transition-colors hover:border-brand/30 sm:text-right"
                 >
-                  <span className="flex items-center justify-end gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.12em] text-muted-foreground sm:justify-end">
                     Next <ArrowRight className="size-3.5" aria-hidden />
                   </span>
                   <span className="mt-2 block font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
@@ -520,13 +517,13 @@ export default async function BlogPostPage({
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-8">
                 <nav aria-label="Table of contents">
-                  <p className="mb-4 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="mb-4 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                     In this guide
                   </p>
                   <ArticleToc items={toc} />
                 </nav>
                 <div>
-                  <p className="mb-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="mb-3 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                     Share
                   </p>
                   <ShareButtons url={postUrl} title={post.title} />

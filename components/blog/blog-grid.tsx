@@ -35,10 +35,10 @@ export function BlogGrid({
 
   const chip = (selected: boolean) =>
     cn(
-      "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       selected
-        ? "border-brand bg-brand text-white"
-        : "border-border bg-white text-ink hover:border-brand/40 hover:text-brand"
+        ? "border-ink bg-ink text-white"
+        : "border-ink/15 bg-white text-ink hover:border-brand/40 hover:bg-cream hover:text-brand",
     );
 
   return (
@@ -46,7 +46,7 @@ export function BlogGrid({
       <div
         role="group"
         aria-label="Filter articles by topic"
-        className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap"
+        className="flex gap-2 flex-wrap"
       >
         <button
           type="button"
@@ -55,7 +55,7 @@ export function BlogGrid({
           className={cn(chip(active === ALL), "shrink-0")}
         >
           All guides
-          <span className="font-mono text-xs opacity-70">{posts.length}</span>
+          <span className="text-xs">{posts.length}</span>
         </button>
         {topics.map((topic) => (
           <button
@@ -66,7 +66,7 @@ export function BlogGrid({
             className={cn(chip(active === topic.slug), "shrink-0")}
           >
             {topic.label}
-            <span className="font-mono text-xs opacity-70">{topic.count}</span>
+            <span className="text-xs">{topic.count}</span>
           </button>
         ))}
       </div>
@@ -75,7 +75,7 @@ export function BlogGrid({
         Showing {visible.length} {visible.length === 1 ? "article" : "articles"}
       </p>
 
-      <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-x-10 gap-y-12 md:grid-cols-2">
         {visible.map((post) => (
           <li key={post.slug} className="h-full">
             <PostCard post={post} />

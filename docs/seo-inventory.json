@@ -1,0 +1,711 @@
+{
+  "/": {
+    "live": {
+      "status": 200,
+      "title": "Study Abroad Consultants | YouWin Educational Consulting",
+      "description": "Unlock your future beyond borders. YouWin Educational Consulting offers expert advice, visa support, and a clear path to studying abroad in the UK, Ireland, USA, Canada, and Australia.",
+      "canonical": "https://youwinconsult.com/",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite"
+      ],
+      "h1": [
+        "Unlock\nYour Future\nBeyond Borders"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study Abroad Consultants | YouWin Educational Consulting",
+      "description": "Unlock your future beyond borders. YouWin Educational Consulting offers expert advice, visa support, and a clear path to studying abroad in the UK, Ireland, USA, Canada, and Australia.",
+      "canonical": "https://youwinconsult.com/",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite"
+      ],
+      "h1": [
+        "Unlock Your Future\nBeyond Borders"
+      ]
+    }
+  },
+  "/about": {
+    "live": {
+      "status": 200,
+      "title": "About Us | YouWin Educational Consulting",
+      "description": "YouWin Educational Consulting helps ambitious students study abroad with honest guidance and hands-on support at every step. Offices in the UK and Nigeria.",
+      "canonical": "https://youwinconsult.com/about",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "We help ambitious students study abroad"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "About Us | YouWin Educational Consulting",
+      "description": "YouWin Educational Consulting helps ambitious students study abroad with honest guidance and hands-on support at every step. Offices in the UK and Nigeria.",
+      "canonical": "https://youwinconsult.com/about",
+      "og": "https://youwinconsult.com/about",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "We help ambitious students study abroad"
+      ]
+    }
+  },
+  "/apply": {
+    "live": {
+      "status": 200,
+      "title": "Apply to Study Abroad | YouWin Educational Consulting",
+      "description": "Apply to study abroad with YouWin Educational Consulting. One simple form — share your details and our admissions team will match you with the right university, course, and visa pathway.",
+      "canonical": "https://youwinconsult.com/apply",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Apply to study abroad"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Apply to Study Abroad | YouWin Educational Consulting",
+      "description": "Apply to study abroad with YouWin Educational Consulting. One simple form — share your details and our admissions team will match you with the right university, course, and visa pathway.",
+      "canonical": "https://youwinconsult.com/apply",
+      "og": "https://youwinconsult.com/apply",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Apply to study abroad"
+      ]
+    }
+  },
+  "/blog-news/best-courses-study-abroad-nigerian-students": {
+    "live": {
+      "status": 200,
+      "title": "Best Courses to Study Abroad for Nigerians in 2026 | YouWin Educational Consulting",
+      "description": "Compare high-value courses Nigerian students can study abroad in 2026 based on career fit, practical training, accreditation and destination rules.",
+      "canonical": "https://youwinconsult.com/blog-news/best-courses-study-abroad-nigerian-students",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "Best Courses to Study Abroad for Nigerians in 2026"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Best Courses to Study Abroad for Nigerians in 2026 | YouWin Educational Consulting",
+      "description": "Compare high-value courses Nigerian students can study abroad in 2026 based on career fit, practical training, accreditation and destination rules.",
+      "canonical": "https://youwinconsult.com/blog-news/best-courses-study-abroad-nigerian-students",
+      "og": "https://youwinconsult.com/blog-news/best-courses-study-abroad-nigerian-students",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "Best Courses to Study Abroad for Nigerians in 2026"
+      ]
+    }
+  },
+  "/blog-news/canada-study-permit-from-nigeria": {
+    "live": {
+      "status": 200,
+      "title": "Canada Study Permit from Nigeria: 2026 Guide | YouWin Educational Consulting",
+      "description": "How to apply for a Canada study permit from Nigeria in 2026, including the DLI offer, PAL rules, CAD 22,895 living funds and document checklist.",
+      "canonical": "https://youwinconsult.com/blog-news/canada-study-permit-from-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "Canada Study Permit from Nigeria: 2026 Guide"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Canada Study Permit from Nigeria: 2026 Guide | YouWin Educational Consulting",
+      "description": "How to apply for a Canada study permit from Nigeria in 2026, including the DLI offer, PAL rules, CAD 22,895 living funds and document checklist.",
+      "canonical": "https://youwinconsult.com/blog-news/canada-study-permit-from-nigeria",
+      "og": "https://youwinconsult.com/blog-news/canada-study-permit-from-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "Canada Study Permit from Nigeria: 2026 Guide"
+      ]
+    }
+  },
+  "/blog-news/choose-study-abroad-consultant-nigeria": {
+    "live": {
+      "status": 200,
+      "title": "How to Choose a Study Abroad Consultant in Nigeria | YouWin Educational Consulting",
+      "description": "Use these 12 checks to choose a trustworthy study abroad consultant in Nigeria, compare fees and avoid fake admission, scholarship and visa promises.",
+      "canonical": "https://youwinconsult.com/blog-news/choose-study-abroad-consultant-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "How to Choose a Study Abroad Consultant in Nigeria"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "How to Choose a Study Abroad Consultant in Nigeria | YouWin Educational Consulting",
+      "description": "Use these 12 checks to choose a trustworthy study abroad consultant in Nigeria, compare fees and avoid fake admission, scholarship and visa promises.",
+      "canonical": "https://youwinconsult.com/blog-news/choose-study-abroad-consultant-nigeria",
+      "og": "https://youwinconsult.com/blog-news/choose-study-abroad-consultant-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "How to Choose a Study Abroad Consultant in Nigeria"
+      ]
+    }
+  },
+  "/blog-news/scholarships-for-nigerian-students-study-abroad": {
+    "live": {
+      "status": 200,
+      "title": "Scholarships for Nigerian Students Abroad: 2026/27 | YouWin Educational Consulting",
+      "description": "A verified guide to study abroad scholarships for Nigerian students in 2026/27, including Chevening, Commonwealth and university awards.",
+      "canonical": "https://youwinconsult.com/blog-news/scholarships-for-nigerian-students-study-abroad",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "Scholarships for Nigerian Students Abroad: 2026/27"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Scholarships for Nigerian Students Abroad: 2026/27 | YouWin Educational Consulting",
+      "description": "A verified guide to study abroad scholarships for Nigerian students in 2026/27, including Chevening, Commonwealth and university awards.",
+      "canonical": "https://youwinconsult.com/blog-news/scholarships-for-nigerian-students-study-abroad",
+      "og": "https://youwinconsult.com/blog-news/scholarships-for-nigerian-students-study-abroad",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "Scholarships for Nigerian Students Abroad: 2026/27"
+      ]
+    }
+  },
+  "/blog-news/study-in-uk-from-nigeria": {
+    "live": {
+      "status": 200,
+      "title": "How to Study in the UK from Nigeria: 2026/27 Guide | YouWin Educational Consulting",
+      "description": "A practical 2026/27 guide for Nigerian students applying to UK universities, covering entry requirements, costs, timelines, documents, CAS and visas.",
+      "canonical": "https://youwinconsult.com/blog-news/study-in-uk-from-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "How to Study in the UK from Nigeria: 2026/27 Guide"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "How to Study in the UK from Nigeria: 2026/27 Guide | YouWin Educational Consulting",
+      "description": "A practical 2026/27 guide for Nigerian students applying to UK universities, covering entry requirements, costs, timelines, documents, CAS and visas.",
+      "canonical": "https://youwinconsult.com/blog-news/study-in-uk-from-nigeria",
+      "og": "https://youwinconsult.com/blog-news/study-in-uk-from-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "How to Study in the UK from Nigeria: 2026/27 Guide"
+      ]
+    }
+  },
+  "/blog-news/uk-student-visa-requirements-nigeria": {
+    "live": {
+      "status": 200,
+      "title": "UK Student Visa Requirements for Nigerians in 2026 | YouWin Educational Consulting",
+      "description": "The current UK Student visa requirements for Nigerians in 2026, including fees, CAS, documents, TB tests, the 28-day funds rule and common refusal risks.",
+      "canonical": "https://youwinconsult.com/blog-news/uk-student-visa-requirements-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "UK Student Visa Requirements for Nigerians in 2026"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "UK Student Visa Requirements for Nigerians in 2026 | YouWin Educational Consulting",
+      "description": "The current UK Student visa requirements for Nigerians in 2026, including fees, CAS, documents, TB tests, the 28-day funds rule and common refusal risks.",
+      "canonical": "https://youwinconsult.com/blog-news/uk-student-visa-requirements-nigeria",
+      "og": "https://youwinconsult.com/blog-news/uk-student-visa-requirements-nigeria",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "h1": [
+        "UK Student Visa Requirements for Nigerians in 2026"
+      ]
+    }
+  },
+  "/blog-news": {
+    "live": {
+      "status": 200,
+      "title": "Study Abroad Guides for Nigerian Students | YouWin Educational Consulting",
+      "description": "Current study abroad guides for Nigerian students covering UK and Canada visas, scholarships, course selection and safe application planning.",
+      "canonical": "https://youwinconsult.com/blog-news",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study Abroad Guides for Nigerian Students"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study Abroad Guides for Nigerian Students | YouWin Educational Consulting",
+      "description": "Current study abroad guides for Nigerian students covering UK and Canada visas, scholarships, course selection and safe application planning.",
+      "canonical": "https://youwinconsult.com/blog-news",
+      "og": "https://youwinconsult.com/blog-news",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study Abroad Guides for Nigerian Students"
+      ]
+    }
+  },
+  "/book-consultation": {
+    "live": {
+      "status": 200,
+      "title": "Book a Free Consultation | YouWin Educational Consulting",
+      "description": "Book your free consultation with YouWin Educational Consulting. Pick a date and time, and we'll identify the courses, universities, and destinations that suit you best.",
+      "canonical": "https://youwinconsult.com/book-consultation",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite"
+      ],
+      "h1": [
+        "Book your free study abroad consultation"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Book a Free Consultation | YouWin Educational Consulting",
+      "description": "Book your free consultation with YouWin Educational Consulting. Pick a date and time, and we'll identify the courses, universities, and destinations that suit you best.",
+      "canonical": "https://youwinconsult.com/book-consultation",
+      "og": "https://youwinconsult.com/book-consultation",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Book your free study abroad consultation"
+      ]
+    }
+  },
+  "/contact": {
+    "live": {
+      "status": 200,
+      "title": "Contact Us | YouWin Educational Consulting",
+      "description": "Let's build your future together. Get expert guidance, clear steps, and personalized support every step of the way. Call, email, or visit YouWin in Lagos.",
+      "canonical": "https://youwinconsult.com/contact",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Let’s Build Your Future Together"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Contact Us | YouWin Educational Consulting",
+      "description": "Let's build your future together. Get expert guidance, clear steps, and personalized support every step of the way. Call, email, or visit YouWin in Lagos.",
+      "canonical": "https://youwinconsult.com/contact",
+      "og": "https://youwinconsult.com/contact",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Let’s Build Your Future Together"
+      ]
+    }
+  },
+  "/destinations/australia": {
+    "live": {
+      "status": 200,
+      "title": "Study in Australia from Nigeria | YouWin Educational Consulting",
+      "description": "High-quality education with practical learning across dynamic cities—and a strong Genuine Student assessment. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/australia",
+      "og": "https://youwinconsult.com/destinations/australia",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in Australia"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study in Australia from Nigeria | YouWin Educational Consulting",
+      "description": "High-quality education with practical learning across dynamic cities—and a strong Genuine Student assessment. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/australia",
+      "og": "https://youwinconsult.com/destinations/australia",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in Australia"
+      ]
+    }
+  },
+  "/destinations/canada": {
+    "live": {
+      "status": 200,
+      "title": "Study in Canada from Nigeria | YouWin Educational Consulting",
+      "description": "Career-focused education across universities and colleges—with careful DLI, PAL and PGWP checks first. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/canada",
+      "og": "https://youwinconsult.com/destinations/canada",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in Canada"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study in Canada from Nigeria | YouWin Educational Consulting",
+      "description": "Career-focused education across universities and colleges—with careful DLI, PAL and PGWP checks first. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/canada",
+      "og": "https://youwinconsult.com/destinations/canada",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in Canada"
+      ]
+    }
+  },
+  "/destinations/ireland": {
+    "live": {
+      "status": 200,
+      "title": "Study in Ireland from Nigeria | YouWin Educational Consulting",
+      "description": "English-speaking education in Europe’s technology and life-sciences hub, with clear work and graduate options. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/ireland",
+      "og": "https://youwinconsult.com/destinations/ireland",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in Ireland"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study in Ireland from Nigeria | YouWin Educational Consulting",
+      "description": "English-speaking education in Europe’s technology and life-sciences hub, with clear work and graduate options. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/ireland",
+      "og": "https://youwinconsult.com/destinations/ireland",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in Ireland"
+      ]
+    }
+  },
+  "/destinations/united-kingdom": {
+    "live": {
+      "status": 200,
+      "title": "Study in the UK from Nigeria | YouWin Educational Consulting",
+      "description": "Respected degrees, one-year master’s programmes, and clear pathways from application to Student visa. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/united-kingdom",
+      "og": "https://youwinconsult.com/destinations/united-kingdom",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in the UK"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study in the UK from Nigeria | YouWin Educational Consulting",
+      "description": "Respected degrees, one-year master’s programmes, and clear pathways from application to Student visa. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/united-kingdom",
+      "og": "https://youwinconsult.com/destinations/united-kingdom",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in the UK"
+      ]
+    }
+  },
+  "/destinations/usa": {
+    "live": {
+      "status": 200,
+      "title": "Study in the USA from Nigeria | YouWin Educational Consulting",
+      "description": "Unmatched programme choice, research depth and flexible academic pathways across thousands of institutions. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/usa",
+      "og": "https://youwinconsult.com/destinations/usa",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in the USA"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study in the USA from Nigeria | YouWin Educational Consulting",
+      "description": "Unmatched programme choice, research depth and flexible academic pathways across thousands of institutions. Explore programmes, costs, visas and university partners with YouWin.",
+      "canonical": "https://youwinconsult.com/destinations/usa",
+      "og": "https://youwinconsult.com/destinations/usa",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Study in the USA"
+      ]
+    }
+  },
+  "/destinations": {
+    "live": {
+      "status": 200,
+      "title": "Study Abroad Destinations for Nigerian Students | YouWin Educational Consulting",
+      "description": "Compare studying in the UK, Ireland, USA, Canada and Australia. Explore current entry requirements, costs, student visas, work rights and post-study options.",
+      "canonical": "https://youwinconsult.com/destinations",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Choose a Destination That Fits Your Future"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study Abroad Destinations for Nigerian Students | YouWin Educational Consulting",
+      "description": "Compare studying in the UK, Ireland, USA, Canada and Australia. Explore current entry requirements, costs, student visas, work rights and post-study options.",
+      "canonical": "https://youwinconsult.com/destinations",
+      "og": "https://youwinconsult.com/destinations",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Choose a Destination That Fits Your Future"
+      ]
+    }
+  },
+  "/services": {
+    "live": {
+      "status": 200,
+      "title": "Study Abroad Services — Admissions, Visas & Scholarships | YouWin Educational Consulting",
+      "description": "Get expert support at every stage: university & course selection, application support, student visa assistance, scholarship guidance, career guidance, and pre & post-arrival support.",
+      "canonical": "https://youwinconsult.com/services",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Get Expert Support at Every Stage"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Study Abroad Services — Admissions, Visas & Scholarships | YouWin Educational Consulting",
+      "description": "Get expert support at every stage: university & course selection, application support, student visa assistance, scholarship guidance, career guidance, and pre & post-arrival support.",
+      "canonical": "https://youwinconsult.com/services",
+      "og": "https://youwinconsult.com/services",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "ItemList",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "Get Expert Support at Every Stage"
+      ]
+    }
+  },
+  "/testimonials": {
+    "live": {
+      "status": 200,
+      "title": "Student Success Stories | YouWin Educational Consulting",
+      "description": "Real stories from YouWin students now studying in the UK, Ireland, Canada, and Australia, from first consultation to visa approval and beyond.",
+      "canonical": "https://youwinconsult.com/testimonials",
+      "og": "https://youwinconsult.com",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "What Our Students Say"
+      ]
+    },
+    "preview": {
+      "status": 200,
+      "title": "Student Success Stories | YouWin Educational Consulting",
+      "description": "Real stories from YouWin students now studying in the UK, Ireland, Canada, and Australia, from first consultation to visa approval and beyond.",
+      "canonical": "https://youwinconsult.com/testimonials",
+      "og": "https://youwinconsult.com/testimonials",
+      "schemas": [
+        "EducationalOrganization",
+        "LocalBusiness",
+        "WebSite",
+        "BreadcrumbList"
+      ],
+      "h1": [
+        "What Our Students Say"
+      ]
+    }
+  }
+}

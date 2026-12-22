@@ -1,9 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./editorial.css";
 
 :root {
   /* Brand palette — extracted from youwinconsult.com */
-  --ink: #1b1d23;
+  --ink: #1b1f26;
   --ink-soft: #23262e;
   --brand: #2d5a05;
   --brand-dark: #234704;
@@ -15,25 +16,25 @@
 
   /* shadcn/ui tokens */
   --background: #ffffff;
-  --foreground: #1b1d23;
+  --foreground: #1b1f26;
   --card: #ffffff;
-  --card-foreground: #1b1d23;
+  --card-foreground: #1b1f26;
   --popover: #ffffff;
-  --popover-foreground: #1b1d23;
+  --popover-foreground: #1b1f26;
   --primary: #2d5a05;
   --primary-foreground: #f8f9f4;
   --secondary: #eeefea;
-  --secondary-foreground: #1b1d23;
+  --secondary-foreground: #1b1f26;
   --muted: #f8f9f4;
-  --muted-foreground: #52555c;
+  --muted-foreground: #4b5550;
   --accent: #b8f451;
-  --accent-foreground: #1b1d23;
+  --accent-foreground: #1b1f26;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
   --border: #e5e7de;
-  --input: #d9dbd2;
+  --input: #828d85;
   --ring: #2d5a05;
-  --radius: 1rem;
+  --radius: 0.5rem;
 }
 
 @theme inline {
@@ -67,8 +68,8 @@
   --color-cream: var(--cream);
   --color-sand: var(--sand);
 
-  --font-sans: var(--font-spline-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-spline-mono), ui-monospace, monospace;
+  --font-sans: var(--body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--body), sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -82,12 +83,13 @@
     border-color: var(--border);
   }
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans);
+    font-family: var(--body), system-ui, sans-serif;
+    letter-spacing: -0.012em;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -106,97 +108,5 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
-  }
-}
-
-/* Full-width shell: fluid gutters, generous ceiling for large monitors. */
-@utility container-site {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 96rem;
-  padding-inline: clamp(1.25rem, 4vw, 5rem);
-}
-
-/* Narrower measure for long-form reading. */
-@utility container-prose {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 46rem;
-  padding-inline: clamp(1.25rem, 4vw, 2rem);
-}
-
-/* Document voice — mono eyebrow used for section labels and data. */
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-
-/* Fluid editorial display sizes. */
-@utility text-display {
-  font-size: clamp(2.375rem, 11vw, 6.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  font-weight: 650;
-}
-
-@utility text-display-sm {
-  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  font-weight: 650;
-}
-
-@utility text-heading {
-  font-size: clamp(1.875rem, 3vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-
-/* Soft, diffuse elevation for cards and floating chips. */
-@utility shadow-soft {
-  box-shadow: 0 24px 56px -20px rgb(27 29 35 / 0.16);
-}
-
-@keyframes partner-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes partner-marquee-reverse {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@utility animate-partner-marquee {
-  animation: partner-marquee 80s linear infinite;
-}
-
-@utility animate-partner-marquee-reverse {
-  animation: partner-marquee-reverse 80s linear infinite;
-}
-
-.group\/marquee:hover .animate-partner-marquee,
-.group\/marquee:hover .animate-partner-marquee-reverse {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-partner-marquee,
-  .animate-partner-marquee-reverse {
-    animation: none !important;
-    transform: none !important;
   }
 }

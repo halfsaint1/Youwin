@@ -1,3 +1,9 @@
+import { line, student } from "./fields";
+import {
+  consultationFocus,
+  consultationLevels,
+  meetingMethods,
+} from "./options";
 import { z } from "zod";
 
 import {
@@ -7,31 +13,21 @@ import {
   isBookableSlot,
 } from "@/lib/booking";
 
-export const meetingMethods = ["Phone call", "WhatsApp call", "Video call"] as const;
-
 export const consultationSchema = z
   .object({
-    name: z.string().min(2, "Please enter your full name."),
-    email: z.string().email("Please enter a valid email address."),
-    phone: z
-      .string()
-      .min(7, "Please enter a valid phone or WhatsApp number.")
-      .regex(
-        /^[+\d][\d\s()-]{6,}$/,
-        "Please enter a valid phone or WhatsApp number."
-      ),
-    countryOfResidence: z
-      .string()
-      .min(2, "Please enter your country of residence."),
-    destination: z.string().min(1, "Please choose a destination."),
-    studyLevel: z.string().min(1, "Please choose a study level."),
-    focus: z.string().min(1, "Please choose what you need help with."),
+    ...student,
+    name: line("full name"),
+    studyLevel: z.enum(consultationLevels, {
+      message: "Please choose a study level.",
+    }),
+    focus: z.enum(consultationFocus, {
+      message: "Please choose what you need help with.",
+    }),
     contactMethod: z.enum(meetingMethods, {
       message: "Please choose how you'd like to meet.",
     }),
     consultationDate: z.string().min(1, "Please choose a date."),
     consultationTime: z.string().min(1, "Please choose a time."),
-    message: z.string().optional(),
   })
   .refine(
     (data) =>
@@ -39,7 +35,7 @@ export const consultationSchema = z
     {
       message: "That time is no longer available. Please pick another slot.",
       path: ["consultationTime"],
-    }
+    },
   );
 
 export type ConsultationValues = z.infer<typeof consultationSchema>;

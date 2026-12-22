@@ -1,19 +1,24 @@
 "use client";
+import {
+  submitForm,
+  loadValidation,
+  validationUnavailable,
+  SuccessHeading,
+  FormNote,
+  Field,
+} from "./form-utils";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+
 import { CheckCircle2, Send } from "lucide-react";
 
 import { site } from "@/lib/site";
-import {
-  contactSchema,
-  contactSubjects,
-  type ContactValues,
-} from "@/lib/forms/contact";
+import type { ContactValues } from "@/lib/forms/contact";
+import { contactSubjects } from "@/lib/forms/options";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SelectNative } from "@/components/ui/select-native";
 
@@ -25,22 +30,23 @@ export function ContactForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { subject: "" },
+    resolver: async (...args) => {
+      const rules = await loadValidation();
+      if (!rules) return validationUnavailable(setSubmitError);
+      return rules.contact(...args);
+    },
   });
 
   if (sent) {
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-[2rem] border bg-white p-10 text-center">
+      <div className="flex h-full flex-col items-center justify-center rounded-xl border border-ink/12 bg-white p-10 text-center">
         <span className="flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand">
           <CheckCircle2 className="size-7" aria-hidden />
         </span>
-        <h3 className="mt-5 text-xl font-semibold text-ink">
-          Your message is on its way!
-        </h3>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Your message has been sent to our team at {site.formsEmail}. We&apos;ll
-          get back to you as soon as possible.
+        <SuccessHeading>Your message is on its way!</SuccessHeading>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+          Your message has been sent to our team at {site.formsEmail}.
+          We&apos;ll get back to you as soon as possible.
         </p>
       </div>
     );
@@ -49,43 +55,33 @@ export function ContactForm() {
   const onSubmit = async (data: ContactValues) => {
     setSubmitError(null);
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as {
-          error?: string;
-        } | null;
-        throw new Error(
-          payload?.error ??
-            "We could not send your message right now. Please try again."
-        );
-      }
-
-      setSent(true);
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "We could not send your message right now. Please try again."
-      );
+    const error = await submitForm("contact", data);
+    if (error) {
+      setSubmitError(error);
+      return;
     }
+    setSent(true);
   };
 
   return (
     <form
+      onFocusCapture={() => void loadValidation()}
       noValidate
+      aria-busy={isSubmitting}
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-[2rem] border bg-white p-8 sm:p-12"
+      className="rounded-xl border border-ink/12 bg-white p-6 sm:p-10"
     >
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="grid gap-2">
-          <Label htmlFor="contact-name">Name</Label>
+      <input hidden tabIndex={-1} autoComplete="off" {...register("website")} />
+      <p className="eyebrow">Direct enquiry</p>
+      <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
+        Send a message
+      </h2>
+      <FormNote />
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Name" htmlFor="contact-name" error={errors.name?.message}>
           <Input
+            required
             id="contact-name"
             autoComplete="name"
             placeholder="Your full name"
@@ -93,15 +89,15 @@ export function ContactForm() {
             aria-describedby={errors.name ? "contact-name-error" : undefined}
             {...register("name")}
           />
-          {errors.name && (
-            <p id="contact-name-error" className="text-xs font-medium text-destructive">
-              {errors.name.message}
-            </p>
-          )}
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="contact-email">Email</Label>
+        </Field>
+
+        <Field
+          label="Email"
+          htmlFor="contact-email"
+          error={errors.email?.message}
+        >
           <Input
+            required
             id="contact-email"
             type="email"
             autoComplete="email"
@@ -110,15 +106,15 @@ export function ContactForm() {
             aria-describedby={errors.email ? "contact-email-error" : undefined}
             {...register("email")}
           />
-          {errors.email && (
-            <p id="contact-email-error" className="text-xs font-medium text-destructive">
-              {errors.email.message}
-            </p>
-          )}
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="contact-phone">Phone / WhatsApp</Label>
+        </Field>
+
+        <Field
+          label="Phone / WhatsApp"
+          htmlFor="contact-phone"
+          error={errors.phone?.message}
+        >
           <Input
+            required
             id="contact-phone"
             type="tel"
             autoComplete="tel"
@@ -127,15 +123,16 @@ export function ContactForm() {
             aria-describedby={errors.phone ? "contact-phone-error" : undefined}
             {...register("phone")}
           />
-          {errors.phone && (
-            <p id="contact-phone-error" className="text-xs font-medium text-destructive">
-              {errors.phone.message}
-            </p>
-          )}
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="contact-subject">Subject</Label>
+        </Field>
+
+        <Field
+          label="Subject"
+          htmlFor="contact-subject"
+          error={errors.subject?.message}
+        >
           <SelectNative
+            required
+            defaultValue=""
             id="contact-subject"
             aria-invalid={!!errors.subject}
             aria-describedby={
@@ -152,45 +149,53 @@ export function ContactForm() {
               </option>
             ))}
           </SelectNative>
-          {errors.subject && (
-            <p
-              id="contact-subject-error"
-              className="text-xs font-medium text-destructive"
-            >
-              {errors.subject.message}
-            </p>
-          )}
-        </div>
+        </Field>
       </div>
-      <div className="mt-6 grid gap-2">
-        <Label htmlFor="contact-message">Message</Label>
-        <Textarea
-          id="contact-message"
-          placeholder="Tell us about your study abroad goals…"
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
-          {...register("message")}
-        />
-        {errors.message && (
-          <p id="contact-message-error" className="text-xs font-medium text-destructive">
-            {errors.message.message}
-          </p>
-        )}
+
+      <div className="mt-5">
+        <Field
+          label="Message"
+          htmlFor="contact-message"
+          error={errors.message?.message}
+        >
+          <Textarea
+            maxLength={3000}
+            required
+            id="contact-message"
+            placeholder="Tell us about your study abroad goals…"
+            aria-invalid={!!errors.message}
+            aria-describedby={
+              errors.message ? "contact-message-error" : undefined
+            }
+            {...register("message")}
+          />
+        </Field>
       </div>
+
       {submitError && (
-        <p className="mt-6 text-sm font-medium text-destructive">{submitError}</p>
+        <p
+          role="alert"
+          className="mt-6 rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive"
+        >
+          {submitError}
+        </p>
       )}
-      <Button
-        type="submit"
-        size="lg"
-        disabled={isSubmitting}
-        className="mt-8 w-full sm:w-auto"
-      >
-        Send Message <Send className="size-4" aria-hidden />
-      </Button>
-      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        We&apos;ll respond as quickly as we can — usually within one business day.
-      </p>
+
+      <div className="mt-8 flex flex-col gap-4 border-t border-ink/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          We&apos;ll respond as quickly as we can — usually within one business
+          day.
+        </p>
+        <Button
+          type="submit"
+          size="lg"
+          disabled={isSubmitting}
+          className="w-full shrink-0 px-7 sm:w-auto"
+        >
+          {isSubmitting ? "Sending…" : "Send Message"}{" "}
+          <Send className="size-4" aria-hidden />
+        </Button>
+      </div>
     </form>
   );
 }
